@@ -20,5 +20,5 @@ export const siteConfig = {
   gclidEventEndpoint: "/api/events",
   // Tanggal konten benar-benar diperbarui (manual). Bukan tanggal build.
   // Update nilai ini HANYA saat konten/penawaran berubah, agar sinyal "freshness" jujur.
-  contentUpdated: "2026-10-31",
+  contentUpdated: "2026-11-15",
 };
