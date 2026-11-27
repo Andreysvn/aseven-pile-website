@@ -82,7 +82,7 @@ Script ini menjalankan build Astro, preview port `4321`, Cloudflare Quick Tunnel
 Menghentikan proses sekarang, tetapi auto-start tetap aktif:
 
 ```powershell
-$root = 'C:\Users\Asus\OneDrive\Dokumen\aseven-pile-website-main'
+$root = 'D:\aseven-pile-website'
 Get-CimInstance Win32_Process |
   Where-Object { $_.Name -eq 'cloudflared.exe' -or ($_.Name -eq 'node.exe' -and $_.CommandLine -like "*$root*") } |
   ForEach-Object { Stop-Process -Id $_.ProcessId -Force }

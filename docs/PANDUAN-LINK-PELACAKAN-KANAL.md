@@ -14,26 +14,33 @@ Dokumen ini berisi **daftar link resmi berlabel pelacakan (UTM Tagging & QR Code
 | No | Platform / Kanal | Penempatan / Format | Link Resmi Siap Pakai (Tinggal Copy) | Tampilan Badge di Dasbor |
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | **Google Maps (GMB)** | Kolom "Situs Web" Profil GMB | `https://asevenpile.com/area-layanan/bore-pile/bekasi/?utm_source=google_maps&utm_medium=organic` | `[Google Maps]` `[🌱 Organik]` |
-| **2** | **Google Maps (GMB)** | QR Code (Plang Kantor / Meja) | `https://asevenpile.com/area-layanan/bore-pile/bekasi/?utm_source=google_maps&utm_medium=qr` | `[Google Maps]` `[📷 QR Code]` |
-| **3** | **Instagram** | Link Bio Profil (@asevenpile) | `https://asevenpile.com/?utm_source=instagram&utm_medium=bio` | `[Instagram]` `[🔗 Bio Link]` |
-| **4** | **Instagram** | Link Stiker Story | `https://asevenpile.com/?utm_source=instagram&utm_medium=story` | `[Instagram]` `[⚡ Story Link]` |
-| **5** | **Instagram** | **QR Code** (Slide Postingan/Feed) | `https://asevenpile.com/?utm_source=instagram&utm_medium=qr` | `[Instagram]` `[📷 QR Code]` |
-| **6** | **TikTok** | Link Bio Profil TikTok | `https://asevenpile.com/?utm_source=tiktok&utm_medium=bio` | `[TikTok]` `[🔗 Bio Link]` |
-| **7** | **TikTok** | Link Video / Story TikTok | `https://asevenpile.com/?utm_source=tiktok&utm_medium=story` | `[TikTok]` `[⚡ Story Link]` |
-| **8** | **TikTok** | **QR Code** (Watermark Video/Live) | `https://asevenpile.com/?utm_source=tiktok&utm_medium=qr` | `[TikTok]` `[📷 QR Code]` |
-| **9** | **Facebook** | Tombol Halaman (Action Button) | `https://asevenpile.com/?utm_source=facebook&utm_medium=page` | `[Facebook]` `[📄 Halaman]` |
-| **10** | **Facebook** | Link Story Facebook | `https://asevenpile.com/?utm_source=facebook&utm_medium=story` | `[Facebook]` `[⚡ Story Link]` |
-| **11** | **Facebook** | **QR Code** (Cover Page / Banner FB) | `https://asevenpile.com/?utm_source=facebook&utm_medium=qr` | `[Facebook]` `[📷 QR Code]` |
-| **12** | **YouTube** | Deskripsi Video Proyek / Shorts | `https://asevenpile.com/?utm_source=youtube&utm_medium=video` | `[YouTube]` `[▶ Video]` |
-| **13** | **YouTube** | Tab Komunitas / Postingan YouTube | `https://asevenpile.com/?utm_source=youtube&utm_medium=story` | `[YouTube]` `[⚡ Story Link]` |
-| **14** | **YouTube** | **QR Code** (End Screen / Closing Video) | `https://asevenpile.com/?utm_source=youtube&utm_medium=qr` | `[YouTube]` `[📷 QR Code]` |
-| **15** | **WhatsApp Business** | Pesan Sambutan / Chat / Katalog | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=chat` | `[Link WA]` `[💬 Chat WA]` |
-| **16** | **WhatsApp Business** | Status / Story WhatsApp | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=story` | `[Link WA]` `[⚡ Story Link]` |
-| **17** | **WhatsApp Business** | **QR Code** (Kop Surat / Brosur Chat) | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=qr` | `[Link WA]` `[📷 QR Code]` |
-| **18** | **Spanduk Proyek** | **QR Code** Spanduk Pagar Lapangan | `https://asevenpile.com/?utm_source=banner&utm_medium=qr&utm_campaign=spanduk_proyek` | `[Kampanye UTM]` `[📷 QR Code]` `[🏷 spanduk_proyek]` |
-| **19** | **Kartu Nama** | **QR Code** di Belakang Kartu Nama | `https://asevenpile.com/?utm_source=business_card&utm_medium=qr&utm_campaign=kartu_nama` | `[Kampanye UTM]` `[📷 QR Code]` `[🏷 kartu_nama]` |
-| **20** | **Brosur Lapangan** | **QR Code** di Cetakan Brosur Fisik | `https://asevenpile.com/?utm_source=brochure&utm_medium=qr&utm_campaign=brosur_lapangan` | `[Kampanye UTM]` `[📷 QR Code]` `[🏷 brosur_lapangan]` |
-| **21** | **Google Ads** | Final URL Iklan Berbayar | `https://asevenpile.com/area-layanan/bore-pile/jakarta/` *(Polos)* | `[Google Ads]` *(Auto GCLID)* |
+| **2** | **Google Maps (GMB)** | Update / Postingan Profil Bisnis | `https://asevenpile.com/?utm_source=google_maps&utm_medium=post` | `[Google Maps]` `[📝 Postingan]` |
+| **3** | **Google Maps (GMB)** | QR Code (Plang Kantor / Meja) | `https://asevenpile.com/area-layanan/bore-pile/bekasi/?utm_source=google_maps&utm_medium=qr` | `[Google Maps]` `[📷 QR Code]` |
+| **4** | **Instagram** | Link Bio Profil (@asevenpile) | `https://asevenpile.com/?utm_source=instagram&utm_medium=bio` | `[Instagram]` `[🔗 Bio Link]` |
+| **5** | **Instagram** | Link Stiker Story | `https://asevenpile.com/?utm_source=instagram&utm_medium=story` | `[Instagram]` `[⚡ Story Link]` |
+| **6** | **Instagram** | **QR Code** (Slide Postingan/Feed) | `https://asevenpile.com/?utm_source=instagram&utm_medium=qr` | `[Instagram]` `[📷 QR Code]` |
+| **7** | **TikTok** | Link Bio Profil TikTok | `https://asevenpile.com/?utm_source=tiktok&utm_medium=bio` | `[TikTok]` `[🔗 Bio Link]` |
+| **8** | **TikTok** | Link Video / Story TikTok | `https://asevenpile.com/?utm_source=tiktok&utm_medium=story` | `[TikTok]` `[⚡ Story Link]` |
+| **9** | **TikTok** | **QR Code** (Watermark Video/Live) | `https://asevenpile.com/?utm_source=tiktok&utm_medium=qr` | `[TikTok]` `[📷 QR Code]` |
+| **10** | **Facebook** | Tombol Halaman (Action Button) | `https://asevenpile.com/?utm_source=facebook&utm_medium=page` | `[Facebook]` `[📄 Halaman]` |
+| **11** | **Facebook** | Link Story Facebook | `https://asevenpile.com/?utm_source=facebook&utm_medium=story` | `[Facebook]` `[⚡ Story Link]` |
+| **12** | **Facebook** | **QR Code** (Cover Page / Banner FB) | `https://asevenpile.com/?utm_source=facebook&utm_medium=qr` | `[Facebook]` `[📷 QR Code]` |
+| **13** | **YouTube** | Deskripsi Video Proyek / Shorts | `https://asevenpile.com/?utm_source=youtube&utm_medium=video` | `[YouTube]` `[▶ Video]` |
+| **14** | **YouTube** | Tab Komunitas / Postingan YouTube | `https://asevenpile.com/?utm_source=youtube&utm_medium=story` | `[YouTube]` `[⚡ Story Link]` |
+| **15** | **YouTube** | **QR Code** (End Screen / Closing Video) | `https://asevenpile.com/?utm_source=youtube&utm_medium=qr` | `[YouTube]` `[📷 QR Code]` |
+| **16** | **WhatsApp Business** | Pesan Sambutan / Chat / Katalog | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=chat` | `[Link WA]` `[💬 Chat WA]` |
+| **17** | **WhatsApp Business** | Status / Story WhatsApp | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=story` | `[Link WA]` `[⚡ Story Link]` |
+| **18** | **WhatsApp Business** | **QR Code** (Kop Surat / Brosur Chat) | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=qr` | `[Link WA]` `[📷 QR Code]` |
+| **19** | **OLX Indonesia** | Deskripsi Iklan Jasa OLX | `https://asevenpile.com/?utm_source=olx&utm_medium=listing` | `[OLX]` `[📋 Listing Iklan]` |
+| **20** | **LinkedIn** | Profil Perusahaan / Bio | `https://asevenpile.com/?utm_source=linkedin&utm_medium=bio` | `[LinkedIn]` `[🔗 Bio Link]` |
+| **21** | **LinkedIn** | Postingan / Artikel LinkedIn | `https://asevenpile.com/?utm_source=linkedin&utm_medium=post` | `[LinkedIn]` `[📝 Postingan]` |
+| **22** | **Telegram** | Info Channel / Bio Bot | `https://asevenpile.com/?utm_source=telegram&utm_medium=channel` | `[Telegram]` `[📢 Channel]` |
+| **23** | **Telegram** | Link Chat / Broadcast Grup | `https://asevenpile.com/?utm_source=telegram&utm_medium=chat` | `[Telegram]` `[💬 Chat WA]` |
+| **24** | **Threads** | Bio Profil Threads | `https://asevenpile.com/?utm_source=threads&utm_medium=bio` | `[Threads]` `[🔗 Bio Link]` |
+| **25** | **Spanduk Proyek** | **QR Code** Spanduk Pagar Lapangan | `https://asevenpile.com/?utm_source=banner&utm_medium=qr&utm_campaign=spanduk_proyek` | `[Kampanye UTM]` `[📷 QR Code]` `[🏷 spanduk_proyek]` |
+| **26** | **Kartu Nama** | **QR Code** di Belakang Kartu Nama | `https://asevenpile.com/?utm_source=business_card&utm_medium=qr&utm_campaign=kartu_nama` | `[Kampanye UTM]` `[📷 QR Code]` `[🏷 kartu_nama]` |
+| **27** | **Brosur Lapangan** | **QR Code** di Cetakan Brosur Fisik | `https://asevenpile.com/?utm_source=brochure&utm_medium=qr&utm_campaign=brosur_lapangan` | `[Kampanye UTM]` `[📷 QR Code]` `[🏷 brosur_lapangan]` |
+| **28** | **Google Ads** | Final URL Iklan Berbayar | `https://asevenpile.com/area-layanan/bore-pile/jakarta/` *(Polos)* | `[Google Ads]` *(Auto GCLID)* |
 
 ---
 
@@ -155,7 +162,69 @@ https://asevenpile.com/?utm_source=whatsapp&utm_medium=qr
 
 ---
 
-## 7. Media Fisik / Lapangan (Spanduk Proyek, Kartu Nama, Brosur)
+## 7. WhatsApp Business (Pesan Otomatis, Broadcast, Status)
+### A. Pesan Sambutan Otomatis (Greeting Message) & Chat:
+```text
+https://asevenpile.com/?utm_source=whatsapp&utm_medium=chat
+```
+*Contoh pesan sambutan otomatis:*
+> *"Halo! Terima kasih telah menghubungi ASeven Pile (Spesialis Pondasi Bore Pile & Strauss Pile Jabodetabek). Untuk melihat profil armada, dokumentasi proyek, dan simulasi biaya, silakan kunjungi website resmi kami di:*  
+> `https://asevenpile.com/?utm_source=whatsapp&utm_medium=chat`  
+> *Tim kami akan segera membalas pesan Anda."*
+
+### B. Link Status / Story WhatsApp:
+```text
+https://asevenpile.com/?utm_source=whatsapp&utm_medium=story
+```
+
+### C. Link untuk QR Code WhatsApp (Kop Surat / Dokumen Penawaran):
+```text
+https://asevenpile.com/?utm_source=whatsapp&utm_medium=qr
+```
+
+---
+
+## 8. OLX Indonesia & Portal Iklan Jasa
+### Link Deskripsi Iklan Jasa OLX:
+```text
+https://asevenpile.com/?utm_source=olx&utm_medium=listing
+```
+*Pasang di badan deskripsi iklan baris OLX: "Kunjungi website resmi kami untuk simulasi biaya transparan: https://asevenpile.com/?utm_source=olx&utm_medium=listing"*
+
+---
+
+## 9. LinkedIn
+### A. Link Bio Profil LinkedIn Perusahaan / Pribadi:
+```text
+https://asevenpile.com/?utm_source=linkedin&utm_medium=bio
+```
+
+### B. Link Postingan / Artikel Edukasi LinkedIn:
+```text
+https://asevenpile.com/?utm_source=linkedin&utm_medium=post
+```
+
+---
+
+## 10. Telegram & Threads
+### A. Link Bio / Info Channel Telegram:
+```text
+https://asevenpile.com/?utm_source=telegram&utm_medium=channel
+```
+
+### B. Link Chat / Pesan Grup Telegram:
+```text
+https://asevenpile.com/?utm_source=telegram&utm_medium=chat
+```
+
+### C. Link Bio Threads (@asevenpile):
+```text
+https://asevenpile.com/?utm_source=threads&utm_medium=bio
+```
+
+---
+
+## 11. Media Fisik / Lapangan (Spanduk Proyek, Kartu Nama, Brosur)
 
 Semua link di bawah ini dirancang khusus untuk dijadikan **QR Code Cetak**:
 
@@ -169,7 +238,7 @@ https://asevenpile.com/?utm_source=banner&utm_medium=qr&utm_campaign=spanduk_pro
 ```text
 https://asevenpile.com/?utm_source=business_card&utm_medium=qr&utm_campaign=kartu_nama
 ```
-*Cetak QR Code ini di bagian belakang kartu nama Mas Andrey / tim lapangan.*
+*Cetak QR Code ini di bagian belakang kartu nama tim lapangan / marketing.*
 
 ### C. Brosur Cetak Lapangan:
 ```text
@@ -178,7 +247,7 @@ https://asevenpile.com/?utm_source=brochure&utm_medium=qr&utm_campaign=brosur_la
 
 ---
 
-## 8. Google Ads (Iklan Berbayar)
+## 12. Google Ads (Iklan Berbayar)
 ### Link yang Dipasang di Final URL Iklan:
 ```text
 https://asevenpile.com/area-layanan/bore-pile/jakarta/
@@ -189,6 +258,45 @@ https://asevenpile.com/area-layanan/bore-pile/jakarta/
 * **JANGAN tambahkan parameter UTM manual.** Gunakan URL polos di atas.
 * Google Ads secara otomatis akan menempelkan parameter `?gclid=...` (*Google Click Identifier*) saat iklan diklik.
 * Sistem pelacakan ASeven Pile otomatis mendeteksi kode `gclid` tersebut dan menguncinya sebagai **Google Ads** di dasbor serta menyimpan data klik untuk konversi offline.
+
+---
+
+## 13. 🚀 Panduan Deep Linking (Mengarahkan ke Halaman Spesifik Layanan & Wilayah)
+
+Jika Anda membuat konten khusus yang membahas **layanan tertentu** atau **wilayah tertentu**, jangan arahkan ke beranda utama (`/`), melainkan arahkan langsung ke halaman terkait dengan menambahkan parameter pelacakan yang sama di ujung URL:
+
+> **Aturan Penting:** Selalu sertakan garis miring penutup (`/`) sebelum tanda tanya (`?`), contoh: `.../mini-crane/?utm_source=...` agar tidak terjadi redirect yang memotong parameter di browser HP.
+
+### A. Konten Khusus Mesin Mini Crane:
+* **Bio Instagram:**  
+  `https://asevenpile.com/layanan/bore-pile-mesin/mini-crane/?utm_source=instagram&utm_medium=bio`
+* **Deskripsi Video YouTube:**  
+  `https://asevenpile.com/layanan/bore-pile-mesin/mini-crane/?utm_source=youtube&utm_medium=video`
+* **Iklan OLX:**  
+  `https://asevenpile.com/layanan/bore-pile-mesin/mini-crane/?utm_source=olx&utm_medium=listing`
+
+### B. Konten Khusus Mesin Gawangan:
+* **Bio Instagram:**  
+  `https://asevenpile.com/layanan/bore-pile-mesin/gawangan/?utm_source=instagram&utm_medium=bio`
+* **Video TikTok:**  
+  `https://asevenpile.com/layanan/bore-pile-mesin/gawangan/?utm_source=tiktok&utm_medium=video`
+
+### C. Konten Khusus Strauss Pile Manual:
+* **Bio Instagram:**  
+  `https://asevenpile.com/layanan/strauss-pile-manual/?utm_source=instagram&utm_medium=bio`
+* **Story WhatsApp:**  
+  `https://asevenpile.com/layanan/strauss-pile-manual/?utm_source=whatsapp&utm_medium=story`
+
+### D. Konten Khusus Estimasi Harga / Kalkulator:
+* **Link Story IG / TikTok:**  
+  `https://asevenpile.com/harga/bore-pile/?utm_source=instagram&utm_medium=story`
+
+### E. Konten Berdasarkan Kota Proyek:
+* **Proyek Jakarta:** `https://asevenpile.com/area-layanan/bore-pile/jakarta/?utm_source=instagram&utm_medium=post`
+* **Proyek Bekasi:** `https://asevenpile.com/area-layanan/bore-pile/bekasi/?utm_source=instagram&utm_medium=post`
+* **Proyek Tangerang:** `https://asevenpile.com/area-layanan/bore-pile/tangerang/?utm_source=instagram&utm_medium=post`
+* **Proyek Bogor:** `https://asevenpile.com/area-layanan/bore-pile/bogor/?utm_source=instagram&utm_medium=post`
+* **Proyek Depok:** `https://asevenpile.com/area-layanan/bore-pile/depok/?utm_source=instagram&utm_medium=post`
 
 ---
 
@@ -209,13 +317,15 @@ Untuk mengubah link-link QR di atas menjadi gambar kode barcode QR:
 ## 📊 Fitur Dasbor Pelacakan yang Sudah Aktif
 
 Dasbor ASeven Pile telah diupdate untuk mendukung seluruh parameter di atas:
-1. **Identifikasi Badge Ganda:**
-   * Menampilkan badge platform asal: `Google Ads`, `SEO Google`, `Google Maps`, `Instagram`, `TikTok`, `Facebook`, `YouTube`, `Link WA`, atau `Direct`.
-   * Menampilkan badge penempatan spesifik: `📷 QR Code`, `🔗 Bio Link`, `⚡ Story Link`, `▶ Video`, `💬 Chat WA`, `📄 Halaman`, atau `🌱 Organik`.
+1. **Identifikasi Badge Ganda Otomatis:**
+   * Menampilkan badge platform asal: `Google Ads`, `SEO Google`, `Google Maps`, `Instagram`, `TikTok`, `Facebook`, `YouTube`, `Link WA`, `OLX`, `LinkedIn`, `Telegram`, `Threads`, atau `Direct`.
+   * Menampilkan badge penempatan spesifik: `📷 QR Code`, `🔗 Bio Link`, `⚡ Story Link`, `▶ Video`, `💬 Chat WA`, `📋 Listing Iklan`, `📝 Postingan`, `📢 Channel`, `📄 Halaman`, atau `🌱 Organik`.
 2. **Tab Filter Cepat:**
    * Tombol filter **📷 QR Code** di Log Trafik dan Analitik Scroll Depth untuk melihat semua pengunjung hasil scan QR secara instan.
-   * Tab filter khusus untuk **YouTube**, **Instagram**, **TikTok**, **Facebook**, dan **Google Maps**.
+   * Tab filter khusus untuk **Medsos & Omnichannel** (mencakup IG, TikTok, FB, YT, WA, OLX, LinkedIn, Telegram).
 3. **Pencarian Cerdas (Search Box):**
-   * Mas Andrey bisa langsung mengetik `qr`, `bio`, `story`, atau `spanduk_proyek` di kotak pencarian untuk memfilter data spesifik.
-4. **Export CSV Lengkap:**
+   * Anda bisa langsung mengetik `qr`, `bio`, `story`, `olx`, `youtube`, atau `spanduk_proyek` di kotak pencarian untuk memfilter data spesifik.
+4. **Pencatatan Prospek CRM Real-Time:**
+   * Saat menerima chat dari klien, opsi sumber di CRM mencakup seluruh platform (`Google Ads`, `SEO`, `Maps`, `Instagram`, `TikTok`, `Facebook`, `YouTube`, `WhatsApp`, `OLX`, `LinkedIn`, `Telegram`, dll.).
+5. **Export CSV Lengkap:**
    * Saat klik tombol export di analitik scroll depth, file Excel/CSV otomatis memuat kolom `Placement_Medium` dan `Campaign` yang rapi.

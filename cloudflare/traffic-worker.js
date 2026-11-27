@@ -68,6 +68,24 @@ function visitorIp(headers) {
   return maskIp(headers.get('cf-connecting-ip') || '');
 }
 
+const BOT_UA_PATTERN = /googlebot|bingbot|bingpreview|slurp|duckduckbot|baiduspider|yandexbot|sogou|exabot|facebot|facebookexternalhit|ia_archiver|ahrefsbot|semrushbot|mj12bot|dotbot|bytespider|petalbot|applebot|twitterbot|linkedinbot|telegrambot|discordbot|whatsapp\/|headlesschrome|phantomjs|puppeteer|playwright|lighthouse|gtmetrix|pagespeed|curl\/|wget\/|python-requests|go-http-client|scrapy/i;
+
+function isBotRequest(request) {
+  const ua = request.headers.get('user-agent') || '';
+  return BOT_UA_PATTERN.test(ua);
+}
+
+function visitorLocation(request) {
+  const cf = request.cf;
+  if (!cf || typeof cf !== 'object') return '';
+  const city = typeof cf.city === 'string' ? cf.city.trim() : '';
+  const country = typeof cf.country === 'string' ? cf.country.trim() : '';
+  if (city && country && country !== 'ID') return `${city}, ${country}`;
+  if (city) return city;
+  if (country && country !== 'T1') return country;
+  return '';
+}
+
 function jsonResponse(body, status) {
   return new Response(JSON.stringify(body), {
     status,
@@ -133,6 +151,9 @@ export default {
     if (request.method !== 'POST') {
       return jsonResponse({ status: 'error', error: 'Method not allowed.' }, 405);
     }
+    if (isBotRequest(request)) {
+      return jsonResponse({ status: 'accepted', ignored: 'bot' }, 200);
+    }
 
     const destination = appsScriptUrl(env && env.APPS_SCRIPT_URL);
     if (!destination) {
@@ -154,6 +175,13 @@ export default {
     }
 
     payload.ip = visitorIp(request.headers) || '-';
+    const loc = visitorLocation(request);
+    if (loc && typeof payload.device === 'string' && !payload.device.includes('Loc:')) {
+      const suffix = ` · Loc:${loc}`;
+      if (payload.device.length + suffix.length <= 128) {
+        payload.device = `${payload.device}${suffix}`;
+      }
+    }
     let upstream;
     try {
       upstream = await fetch(destination, {

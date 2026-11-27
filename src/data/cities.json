@@ -125,7 +125,7 @@
     ],
     "soilType": "Tanah Aluvial & Endapan Lempung",
     "terrain": "Datar, Muka Air Tanah Tinggi",
-    "averageDepth": "18 - 25 meter",
+    "averageDepth": "20 - 30 meter",
     "soilDescription": "Wilayah Jakarta didominasi oleh tanah aluvial lunak dengan muka air tanah yang sangat tinggi. Pengeboran wajib menggunakan metode wash boring dengan sirkulasi air atau sistem full casing untuk mencegah kelongsoran dinding lubang bor sebelum pengecoran.",
     "caseStudy": {
       "items": [
@@ -224,7 +224,7 @@
     ],
     "soilType": "Lempung Ekspansif & Rawa",
     "terrain": "Datar, Kondisi Labil",
-    "averageDepth": "12 - 20 meter",
+    "averageDepth": "20 - 30 meter",
     "soilDescription": "Karakteristik tanah Bekasi didominasi oleh lempung ekspansif yang mudah menyusut dan mengembang. Pengeboran pondasi di sini membutuhkan penanganan khusus agar dinding bor tidak runtuh akibat sifat tanah lempung yang lunak saat terkena air.",
     "draft": false,
     "caseStudy": {
@@ -365,7 +365,7 @@
     ],
     "soilType": "Tanah Merah (Latosol) & Berbatu",
     "terrain": "Berbukit & Bergelombang",
-    "averageDepth": "8 - 15 meter",
+    "averageDepth": "20 - 30 meter",
     "soilDescription": "Tanah di wilayah Bogor umumnya bertekstur gembur kemerahan dan sering ditemukan lapisan bebatuan (boulder) atau cadas. Penggunaan mata bor khusus (rock auger/core barrel) mutlak diperlukan untuk menembus lapisan keras yang dangkal ini.",
     "draft": false,
     "caseStudy": {
@@ -471,7 +471,7 @@
       },
       {
         "question": "Apakah bore pile bisa masuk gang kecil di perumahan Depok?",
-        "answer": "Mesin bore pile mini crane kami membutuhkan akses jalan minimal seukuran mobil pickup. Jika akses lebih sempit dari itu, kami sarankan menggunakan metode strauss pile manual yang bisa masuk gang sempit."
+        "answer": "Mesin bore pile kami (mini crane maupun gawangan) membutuhkan akses jalan yang dapat dilalui truk engkel (lebar ± 2,5 – 3 meter). Jika akses jalan lebih sempit atau berada di dalam gang sempit pemukiman yang tidak dapat dilalui truk engkel, kami sarankan menggunakan metode strauss pile manual yang ramah gang sempit."
       },
       {
         "question": "Kapan waktu terbaik untuk bore pile di Depok?",
@@ -498,7 +498,7 @@
     ],
     "soilType": "Tanah Padas & Lempung Pasiran",
     "terrain": "Relatif Datar & Sedikit Bergelombang",
-    "averageDepth": "10 - 18 meter",
+    "averageDepth": "20 - 30 meter",
     "soilDescription": "Kondisi tanah di Depok tergolong cukup stabil dengan kombinasi lempung pasiran dan lapisan padas di kedalaman sedang. Metode dry boring (bor kering) seringkali bisa diaplikasikan di sini sehingga proses kerja menjadi lebih bersih dan cepat.",
     "draft": false,
     "caseStudy": {
@@ -660,7 +660,7 @@
     ],
     "soilType": "Lempung Berpasir & Sedimen",
     "terrain": "Datar",
-    "averageDepth": "15 - 22 meter",
+    "averageDepth": "20 - 30 meter",
     "soilDescription": "Wilayah Tangerang memiliki struktur tanah endapan (sedimen) yang bervariasi, dari lempung kaku hingga lapisan berpasir. Kedalaman tanah keras umumnya cukup bervariasi tergantung area (seperti BSD vs Cikupa), membutuhkan sistem bor basah untuk keamanan galian.",
     "draft": false,
     "caseStudy": {
@@ -794,7 +794,7 @@
     ],
     "soilType": "Tanah Lempung Kaku & Latosol",
     "terrain": "Datar & Bergelombang",
-    "averageDepth": "10 - 18 meter",
+    "averageDepth": "20 - 30 meter",
     "soilDescription": "Kondisi tanah di wilayah Tangerang Selatan (BSD City, Bintaro Jaya, Serpong, Pamulang, Ciputat) didominasi oleh perpaduan lempung kaku dan tanah merah latosol. Pengeboran disesuaikan dengan kontur lokasi, di mana metode bor basah (wash boring) diaplikasikan untuk area berair dan bor kering (dry boring) untuk lingkungan perumahan padat.",
     "draft": false,
     "caseStudy": {
@@ -914,9 +914,9 @@
     ],
     "soilType": "Lempung Padat & Lapisan Padas Dangkal",
     "terrain": "Relatif Bergelombang & Bebas Banjir",
-    "averageDepth": "12 - 20 meter",
+    "averageDepth": "20 - 30 meter",
     "soilDescription": "Kondisi tanah di Jakarta Selatan (seperti Kemang, Cilandak, Kebayoran) tergolong sangat baik untuk pondasi bore pile karena lapisan tanah keras (padas) bisa ditemukan di kedalaman yang lebih dangkal dibanding wilayah Jakarta lainnya. Metode dry boring seringkali efektif digunakan di area tertentu yang muka air tanahnya rendah, menjadikan proses pengeboran lebih bersih dan cepat.",
-    "draft": false,
+    "draft": true,
     "groupedAreas": [
       {
         "groupName": "Kecamatan di Jakarta Selatan",

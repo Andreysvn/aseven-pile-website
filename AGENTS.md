@@ -9,7 +9,9 @@ Website **ASeven Pile** (jasa pondasi bore pile & strauss pile), **Astro 5 stati
 - Build: `npm run build` → output ke `dist/`
 - Dev server: `npm run dev` (port 4321)
 - **Cek link rusak (WAJIB setelah edit):** `node scripts/linkcheck.mjs dist` → harus keluar `NO BROKEN INTERNAL LINKS`
-- Tidak ada lint/typecheck khusus; build yang jadi gate.
+- **Quality gate SEO (setelah build):** `npm run seo:gate` → cek data unik, proyek/foto, FAQ, dan kemiripan antar kota.
+- Cek build + gate sekaligus: `npm run build:check`
+- Tidak ada lint/typecheck khusus; build + quality gate yang jadi penjaga.
 
 ## Struktur kunci
 ```
@@ -79,7 +81,7 @@ Saat ini website menerapkan strategi **Staged Rollout** untuk menghindari penalt
 **ATURAN ROLLOUT:**
 1. Hanya kota yang datanya sudah **100% UNIK dan LENGKAP** (description, terrain, soilType, FAQs spesifik, proyek lokal) yang boleh di-index.
 2. Kota yang belum siap **WAJIB** diset `"draft": true` di dalam `src/data/cities.json`. Ini akan mengecualikannya dari proses build Astro (via `SERVICE_CITIES` di `seo-data.ts`).
-3. Saat ini (per Oktober 2026), **HANYA JAKARTA** yang aktif (`draft: false`). Halaman lain seperti Bekasi, Bogor, Depok, dll sedang berstatus `draft: true`.
+3. Per November 2026, kota aktif (`draft: false`): **Jakarta, Bekasi, Bogor, Depok, Tangerang, Tangerang Selatan**. Jakarta Selatan masih `draft: true`. Status ini harus dicek ulang dari `src/data/cities.json`, bukan dari catatan ini.
 4. Jangan aktifkan kota lain sebelum kontennya dibereskan satu per satu secara bertahap.
 
 ## Konvensi teknis
@@ -92,8 +94,9 @@ Saat ini website menerapkan strategi **Staged Rollout** untuk menghindari penalt
 ## Alur kerja yang disarankan
 1. Ubah data/komponen.
 2. `npm run build`
-3. `node scripts/linkcheck.mjs dist`
-4. Cek halaman hasil di `dist/` (grep konten) atau screenshot.
+3. `npm run seo:gate` (cek kualitas data & kemiripan halaman kota)
+4. `node scripts/linkcheck.mjs dist`
+5. Cek halaman hasil di `dist/` (grep konten) atau screenshot.
 
 ## Kontak
 - Brand: ASeven Pile · Domain: https://asevenpile.com · WA: 6285814173761

@@ -14,6 +14,13 @@ interface Props {
 const { title, description = siteConfig.tagline } = Astro.props;
 const siteUrl = new URL(siteConfig.url || 'https://asevenpile.com');
 const canonicalURL = new URL(Astro.url.pathname.replace(/index\.html$/, ''), siteUrl);
+
+// Jangan tambahkan nama brand dua kali. Sebagian halaman sudah menulis
+// "| Aseven Pile" di title-nya sendiri.
+const pageTitle = title.trim();
+const fullTitle = /aseven\s*pile/i.test(pageTitle)
+  ? pageTitle
+  : `${pageTitle} | ${siteConfig.brand}`;
 ---
 
 <!DOCTYPE html>
@@ -23,7 +30,7 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/index\.html$/, ''), sit
     
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} | {siteConfig.brand}</title>
+    <title>{fullTitle}</title>
     
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
@@ -44,7 +51,7 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/index\.html$/, ''), sit
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" /></noscript>
     
-    <meta property="og:title" content={`${title} | ${siteConfig.brand}`} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL.href} />
@@ -53,7 +60,7 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/index\.html$/, ''), sit
     <meta property="og:image" content={`${siteConfig.url}/og-image.png`} />
     
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | ${siteConfig.brand}`} />
+    <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${siteConfig.url}/og-image.png`} />
 

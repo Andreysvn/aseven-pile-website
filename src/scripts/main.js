@@ -103,10 +103,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const getDeviceLabel = () => {
     const ua = navigator.userAgent;
+    let os = 'Desktop';
+    if (/iPhone/i.test(ua)) os = 'iPhone';
+    else if (/iPad/i.test(ua)) os = 'iPad';
+    else if (/Android/i.test(ua)) os = 'Android';
+    else if (/Windows NT/i.test(ua)) os = 'Windows';
+    else if (/Macintosh|Mac OS X/i.test(ua)) os = 'Mac';
+    else if (/Linux/i.test(ua)) os = 'Linux';
+
+    let browser = '';
+    if (/SamsungBrowser/i.test(ua)) browser = 'Samsung';
+    else if (/Chrome|CriOS/i.test(ua) && !/Edg/i.test(ua)) browser = 'Chrome';
+    else if (/Safari/i.test(ua) && !/Chrome|CriOS/i.test(ua)) browser = 'Safari';
+    else if (/Edg/i.test(ua)) browser = 'Edge';
+    else if (/Firefox|FxiOS/i.test(ua)) browser = 'Firefox';
+
     let type = 'Desktop';
     if (/(tablet|ipad|playbook|silk)|(android(?!.*mobi))/i.test(ua)) type = 'Tablet';
     else if (/Mobile|Android|iP(hone|od)|IEMobile|BlackBerry|Kindle/i.test(ua)) type = 'Mobile';
-    return `${type} (${window.innerWidth}x${window.innerHeight})`;
+
+    const bPart = browser ? ` · ${browser}` : '';
+    return `${os} · ${type} (${window.innerWidth}x${window.innerHeight})${bPart}`;
   };
 
   const readStoredAttribution = () => {
@@ -158,8 +175,15 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   window.addEventListener('scroll', updateScrollDepth, { passive: true });
 
+  const isAutomatedVisitor = () => {
+    if (navigator.webdriver === true) return true;
+    const ua = navigator.userAgent || '';
+    return /googlebot|bingbot|bingpreview|slurp|duckduckbot|baiduspider|yandexbot|ahrefsbot|semrushbot|bytespider|petalbot|headlesschrome|phantomjs|puppeteer|playwright|lighthouse/i.test(ua);
+  };
+
   const sendTrackingLog = (event) => {
     try {
+      if (isAutomatedVisitor()) return;
       updateScrollDepth();
       const scrollSuffix = maxScrollPct > 0 ? ` · Scroll ${maxScrollPct}%` : '';
       const payload = createTrackingEvent(event, {

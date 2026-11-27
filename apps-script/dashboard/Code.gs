@@ -22,6 +22,11 @@ function doGet(e) {
     var res = resetAllData();
     return ContentService.createTextOutput(JSON.stringify(res)).setMimeType(ContentService.MimeType.JSON);
   }
+  if (e && e.parameter && e.parameter.action === 'reset_keep_fb_confirmed') {
+    assertOwner_();
+    var resKeep = resetAllDataKeepFacebook();
+    return ContentService.createTextOutput(JSON.stringify(resKeep)).setMimeType(ContentService.MimeType.JSON);
+  }
   assertOwner_();
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('ASeven Pile — Dashboard');
@@ -562,7 +567,7 @@ function validateLeadInput_(data) {
   if (['Baru', 'Diskusi', 'Survei', 'DP Masuk', 'Selesai', 'Batal'].indexOf(input.status) === -1) {
     throw publicError_('Status prospek tidak valid.');
   }
-  if (['ADS', 'SEO', 'MAPS', 'INSTAGRAM', 'TIKTOK', 'FACEBOOK', 'YOUTUBE', 'WHATSAPP', 'DIRECT', 'REFERRAL', 'CAMPAIGN'].indexOf(input.source) === -1) {
+  if (['ADS', 'SEO', 'MAPS', 'INSTAGRAM', 'TIKTOK', 'FACEBOOK', 'YOUTUBE', 'WHATSAPP', 'LINKEDIN', 'OLX', 'TELEGRAM', 'THREADS', 'DIRECT', 'REFERRAL', 'CAMPAIGN'].indexOf(input.source) === -1) {
     throw publicError_('Sumber prospek tidak valid.');
   }
   FORM_NOTE_FIELDS_.forEach(function (field) {
@@ -617,7 +622,11 @@ function eventToDashboard_(event) {
   var time = isoString_(event.timestamp);
   var eventType = String(event.event || '');
   var source = classifyTrafficSource_(event);
-  var scrollMatch = String(event.device || '').match(/Scroll\s*(\d+)%/i);
+  var rawDevice = String(event.device || '');
+  var locMatch = rawDevice.match(/\s*·\s*Loc:([^·]+)$/i);
+  var parsedLoc = locMatch ? String(locMatch[1]).trim() : '';
+  var cleanDevice = locMatch ? rawDevice.replace(/\s*·\s*Loc:[^·]+$/i, '').trim() : rawDevice;
+  var scrollMatch = cleanDevice.match(/Scroll\s*(\d+)%/i);
   var scrollPct = scrollMatch ? parseInt(scrollMatch[1], 10) : 0;
   if (!scrollPct) {
     if (eventType === 'SCROLL_100') scrollPct = 100;
@@ -653,8 +662,8 @@ function eventToDashboard_(event) {
     keyword: String(event.utmTerm || ''),
     gclid: String(event.gclid || ''),
     ip: String(event.ip || '-'),
-    loc: '',
-    device: String(event.device || ''),
+    loc: parsedLoc,
+    device: cleanDevice,
     referrer: String(event.referrer || ''),
     leadName: '',
     leadId: String(event.linkedLeadId || ''),
@@ -685,6 +694,10 @@ function classifyTrafficSource_(event) {
   if (utmSource === 'tiktok' || isTikTokHost_(host)) return 'TIKTOK';
   if (utmSource === 'youtube' || isYouTubeHost_(host)) return 'YOUTUBE';
   if (utmSource === 'whatsapp' || utmSource === 'wa' || isWhatsAppHost_(host)) return 'WHATSAPP';
+  if (utmSource === 'linkedin' || isLinkedInHost_(host)) return 'LINKEDIN';
+  if (utmSource === 'olx' || isOlxHost_(host)) return 'OLX';
+  if (utmSource === 'telegram' || utmSource === 'tg' || isTelegramHost_(host)) return 'TELEGRAM';
+  if (utmSource === 'threads' || isThreadsHost_(host)) return 'THREADS';
   if (utmSource === 'direct') return 'DIRECT';
 
   var hasCampaign = Boolean(
@@ -720,6 +733,22 @@ function isYouTubeHost_(host) {
 
 function isWhatsAppHost_(host) {
   return /(^|\.)whatsapp\.com$/.test(host) || /(^|\.)wa\.me$/.test(host);
+}
+
+function isLinkedInHost_(host) {
+  return /(^|\.)linkedin\.com$/.test(host);
+}
+
+function isOlxHost_(host) {
+  return /(^|\.)olx\.co\.id$/.test(host) || /(^|\.)olx\.com$/.test(host);
+}
+
+function isTelegramHost_(host) {
+  return /(^|\.)t\.me$/.test(host) || /(^|\.)telegram\.org$/.test(host);
+}
+
+function isThreadsHost_(host) {
+  return /(^|\.)threads\.net$/.test(host);
 }
 
 function referrerHost_(referrer) {
@@ -919,5 +948,71 @@ function resetAllData() {
       tables.Audit.sheet.deleteRows(2, cleared.audit);
     }
     return { ok: true, cleared: cleared };
+  });
+}
+
+function resetAllDataKeepFacebook() {
+  return runApi_(function () {
+    assertOwner_();
+    var tables = getTables_();
+    var cleared = { events: 0, leads: 0, audit: 0, keptEvents: 0 };
+    var eventSheet = tables.Events.sheet;
+    if (eventSheet.getLastRow() > 1) {
+      var totalEvents = eventSheet.getLastRow() - 1;
+      var keptRows = tables.Events.rows.filter(function (row) {
+        return classifyTrafficSource_(row) === 'FACEBOOK';
+      }).map(function (row) {
+        return row._row;
+      });
+      eventSheet.deleteRows(2, totalEvents);
+      if (keptRows.length > 0) {
+        eventSheet.getRange(2, 1, keptRows.length, tables.Events.headers.length).setValues(keptRows);
+      }
+      cleared.events = totalEvents - keptRows.length;
+      cleared.keptEvents = keptRows.length;
+    }
+    if (tables.Leads.sheet.getLastRow() > 1) {
+      cleared.leads = tables.Leads.sheet.getLastRow() - 1;
+      tables.Leads.sheet.deleteRows(2, cleared.leads);
+    }
+    if (tables.Audit.sheet.getLastRow() > 1) {
+      cleared.audit = tables.Audit.sheet.getLastRow() - 1;
+      tables.Audit.sheet.deleteRows(2, cleared.audit);
+    }
+    return { ok: true, cleared: cleared };
+  });
+}
+
+function deleteTrafficEvents(eventIds) {
+  return runApi_(function () {
+    var actor = assertOwner_();
+    var ids = Array.isArray(eventIds)
+      ? eventIds.map(function (id) { return String(id || '').trim(); }).filter(Boolean)
+      : [String(eventIds || '').trim()].filter(Boolean);
+    if (!ids.length) {
+      throw publicError_('ID log tidak valid.');
+    }
+    return withLock_(function () {
+      var tables = getTables_();
+      var idSet = {};
+      ids.forEach(function (id) { idSet[id] = true; });
+      var rowsToDelete = [];
+      tables.Events.rows.forEach(function (row) {
+        if (idSet[String(row.eventId || '')]) {
+          rowsToDelete.push(row._rowNumber);
+        }
+      });
+      if (!rowsToDelete.length) {
+        throw publicError_('Log tidak ditemukan atau sudah dihapus.');
+      }
+      rowsToDelete.sort(function (a, b) { return b - a; });
+      rowsToDelete.forEach(function (rowNumber) {
+        tables.Events.sheet.deleteRow(rowNumber);
+      });
+      audit_(tables.Audit, actor, 'DELETE_EVENTS', 'EVENT', ids.slice(0, 5).join(','), {
+        deletedCount: rowsToDelete.length
+      });
+      return { ok: true, deletedCount: rowsToDelete.length };
+    });
   });
 }

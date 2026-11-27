@@ -1,3 +1,7 @@
+param(
+  [switch]$NoTunnel
+)
+
 $ErrorActionPreference = "Stop"
 
 $root = $PSScriptRoot
@@ -35,28 +39,37 @@ Start-Process powershell.exe -ArgumentList @(
 
 Start-Sleep -Seconds 2
 
-Write-Host "Starting Cloudflare Quick Tunnel..."
-Remove-Item $tunnelLog, $tunnelErrorLog -Force -ErrorAction SilentlyContinue
-Start-Process cloudflared.exe -ArgumentList "tunnel", "--url", "http://127.0.0.1:4321" `
-  -RedirectStandardOutput $tunnelLog `
-  -RedirectStandardError $tunnelErrorLog `
-  -WindowStyle Hidden | Out-Null
+$previewUrl = "http://localhost:4321"
+$hasCloudflared = [bool](Get-Command cloudflared.exe -ErrorAction SilentlyContinue)
 
-$previewUrl = $null
-for ($attempt = 0; $attempt -lt 30 -and -not $previewUrl; $attempt++) {
-  Start-Sleep -Seconds 1
-  $log = @(
-    Get-Content $tunnelLog -Raw -ErrorAction SilentlyContinue
-    Get-Content $tunnelErrorLog -Raw -ErrorAction SilentlyContinue
-  ) -join "`n"
-  if ($log -match "https://[a-z0-9-]+\.trycloudflare\.com") {
-    $previewUrl = $matches[0]
+if (-not $NoTunnel -and $hasCloudflared) {
+  Write-Host "Starting Cloudflare Quick Tunnel..."
+  Remove-Item $tunnelLog, $tunnelErrorLog -Force -ErrorAction SilentlyContinue
+  Start-Process cloudflared.exe -ArgumentList "tunnel", "--url", "http://127.0.0.1:4321" `
+    -RedirectStandardOutput $tunnelLog `
+    -RedirectStandardError $tunnelErrorLog `
+    -WindowStyle Hidden | Out-Null
+
+  for ($attempt = 0; $attempt -lt 30 -and -not $previewUrl.StartsWith("https://"); $attempt++) {
+    Start-Sleep -Seconds 1
+    $log = @(
+      Get-Content $tunnelLog -Raw -ErrorAction SilentlyContinue
+      Get-Content $tunnelErrorLog -Raw -ErrorAction SilentlyContinue
+    ) -join "`n"
+    if ($log -match "https://[a-z0-9-]+\.trycloudflare\.com") {
+      $previewUrl = $matches[0]
+    }
   }
-}
 
-if (-not $previewUrl) {
-  Write-Host "Cloudflare Tunnel gagal membuat URL. Cek .runtime/cloudflared-error.log" -ForegroundColor Red
-  exit 1
+  if ($previewUrl.StartsWith("http://localhost")) {
+    Write-Host "Cloudflare Tunnel belum siap/gagal membuat URL, fallback ke $previewUrl" -ForegroundColor Yellow
+  }
+} else {
+  if ($NoTunnel) {
+    Write-Host "Mode tunnel dilewati (-NoTunnel). Menggunakan: $previewUrl" -ForegroundColor Yellow
+  } else {
+    Write-Host "cloudflared.exe belum terpasang. Menggunakan URL lokal: $previewUrl" -ForegroundColor Yellow
+  }
 }
 
 if (-not (Test-Path $envPath)) {

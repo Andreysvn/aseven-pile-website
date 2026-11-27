@@ -7,6 +7,7 @@ export default defineConfig({
   output: 'static',
   redirects: {
     '/portofolio': '/galeri',
+    '/layanan/bore-pile-gawangan': '/layanan/bore-pile-mesin/gawangan/',
     '/layanan/bore-pile-mesin/diameter-30cm': '/layanan/bore-pile/diameter/30/',
     '/layanan/bore-pile-mesin/diameter-40cm': '/layanan/bore-pile/diameter/40/',
     '/layanan/bore-pile-mesin/diameter-50cm': '/layanan/bore-pile/diameter/50/',
