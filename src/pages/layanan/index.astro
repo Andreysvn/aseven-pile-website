@@ -51,10 +51,12 @@ const activeServices = CITY_SERVICES.filter(s => s.available);
 
   <!-- AREA LAYANAN LINK -->
   <section style="text-align: center; padding-bottom: var(--space-12);">
-    <p style="color: var(--color-text-muted); font-size: 1rem; margin-bottom: var(--space-4);">Ingin melihat ketersediaan layanan per kota?</p>
-    <a href="/area-layanan" style="display: inline-block; padding: 11px 26px; background: white; color: var(--color-primary); border: 2px solid var(--color-primary); border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.3s ease;" onmouseover="this.style.background='var(--color-primary)'; this.style.color='white';" onmouseout="this.style.background='white'; this.style.color='var(--color-primary)';">
-      Pilih Kota Layanan &rarr;
-    </a>
+    <p style="color: var(--color-text-muted); font-size: 1rem; margin-bottom: var(--space-4);">Ingin cek jangkauan wilayah armada untuk proyek Anda?</p>
+    <div style="display: flex; gap: var(--space-4); justify-content: center; align-items: center; flex-wrap: wrap;">
+      <a href="/area-layanan" class="btn btn-primary" style="padding: 11px 26px;">
+        Pilih Wilayah Operasional &rarr;
+      </a>
+    </div>
   </section>
 
   <PremiumCTA

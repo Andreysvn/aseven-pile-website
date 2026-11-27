@@ -5,6 +5,7 @@ import LocalSEOLayout from '../../components/layout/LocalSEOLayout.astro';
 import ServiceCard from '../../components/ui/ServiceCard.astro';
 import { SERVICE_CITIES } from '../../data/seo-data';
 import { CITY_SERVICES } from '../../data/services';
+import { getWilayah, wilayahUrl } from '../../data/wilayah';
 
 export async function getStaticPaths() {
   const activeCities = SERVICE_CITIES.filter(c => !c.draft);
@@ -84,10 +85,16 @@ const activeServices = CITY_SERVICES.filter(s => s.available && ['bore-pile', 's
       <p style="text-align: center; color: var(--color-text-muted); margin-bottom: var(--space-8); max-width: 600px; margin-left: auto; margin-right: auto;">Layanan kami mencakup seluruh area di bawah ini. Tim dan peralatan operasional kami siap didatangkan ke lokasi Anda.</p>
       
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6);">
-        {cityData.groupedAreas.map((group: any) => (
+        {cityData.groupedAreas.map((group: any) => {
+          const child = getWilayah(cityData.slug, group.groupName);
+          return (
           <div style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: var(--space-6); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: transform 0.2s, box-shadow 0.2s;" class="hover:shadow-lg hover:-translate-y-1">
             <h3 style="font-size: 1.25rem; margin-bottom: var(--space-4); border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;">
-              <span style="color: var(--color-primary); font-weight: 700;">{group.groupName}</span>
+              {child ? (
+                <a href={wilayahUrl(child)} style="color: var(--color-primary); font-weight: 700; text-decoration: none;">{group.groupName}</a>
+              ) : (
+                <span style="color: var(--color-primary); font-weight: 700;">{group.groupName}</span>
+              )}
             </h3>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
               {group.areas.map((area: string) => (
@@ -97,7 +104,8 @@ const activeServices = CITY_SERVICES.filter(s => s.available && ['bore-pile', 's
               ))}
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   ) : (

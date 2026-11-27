@@ -22,6 +22,7 @@ src/
 │   │   ├── [kota].astro                # hub kota (direktori layanan)
 │   │   ├── bore-pile/index.astro       # hub layanan bore pile (daftar kota)
 │   │   ├── bore-pile/[kota].astro      # ★ HALAMAN MONEY: jasa bore pile per kota
+│   │   ├── bore-pile/wilayah/[wilayah].astro # halaman wilayah (kotamadya/kecamatan)
 │   │   ├── strauss-pile/index.astro    # hub layanan strauss pile
 │   │   └── strauss-pile/[kota].astro   # ★ halaman money: strauss pile per kota
 │   ├── harga/
@@ -38,6 +39,7 @@ src/
     ├── pricing.ts                      # harga (single source of truth)
     ├── soil.ts                         # karakteristik tanah unik per kota (HTML + link studi)
     ├── projects.ts                     # dokumentasi proyek per kota (galeri + caption lokasi/diameter/kedalaman)
+    ├── wilayah.ts                      # konten halaman wilayah (anak kota), mis. jakarta-barat
     ├── example.ts                      # generator contoh hitungan biaya per kota (pintar, angka beda tiap wilayah)
     ├── seo-data.ts                     # SERVICE_CITIES, GLOBAL_FAQS, getCityFaqs()
     ├── site.config.ts                  # brand, kontak, contentUpdated

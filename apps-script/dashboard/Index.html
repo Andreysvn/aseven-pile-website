@@ -1057,6 +1057,8 @@ body, html { max-width: 100vw; overflow-x: hidden; }
         </div>
         <div class="section-actions">
           <button class="btn btn-ghost" onclick="copyFraudIPs()">Salin IP Fraud</button>
+        <div class="section-actions" style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-ghost btn-sm" id="traffic-bulk-del-btn" style="display:none;color:var(--rose);border-color:rgba(190,18,60,.35);font-weight:700" onclick="deleteSelectedTraffic()">🗑️ Hapus Terpilih (<span id="traffic-sel-count">0</span>)</button>
           <button class="btn btn-primary" onclick="exportTrafficCSV()">
             <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Export
@@ -1077,11 +1079,13 @@ body, html { max-width: 100vw; overflow-x: hidden; }
         <div class="tbl-scroll" role="region">
           <table class="tbl" id="traffic-table">
             <colgroup>
-              <col style="width: 42%">
+              <col style="width: 34px">
+              <col style="width: 40%">
               <col style="width: 38%">
-              <col style="width: 20%">
+              <col style="width: 22%">
             </colgroup>
             <thead><tr>
+              <th style="text-align:center"><input type="checkbox" id="traffic-select-all" title="Pilih semua di tampilan ini" onchange="toggleAllTrafficSelect(this.checked)"></th>
               <th>Pengunjung & IP</th>
               <th>Aktivitas & Halaman</th>
               <th class="num">Waktu & Status</th>
@@ -1104,7 +1108,8 @@ body, html { max-width: 100vw; overflow-x: hidden; }
             <p>Seberapa jauh calon klien membaca penawaran sebelum menghubungi WhatsApp</p>
           </div>
         </div>
-        <div class="section-actions">
+        <div class="section-actions" style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-ghost btn-sm" id="scroll-bulk-del-btn" style="display:none;color:var(--rose);border-color:rgba(190,18,60,.35);font-weight:700" onclick="deleteSelectedScroll()">🗑️ Hapus Terpilih (<span id="scroll-sel-count">0</span> Sesi)</button>
           <button class="btn btn-ghost" onclick="exportScrollCSV()">
             <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Export CSV
@@ -1138,12 +1143,14 @@ body, html { max-width: 100vw; overflow-x: hidden; }
         <div class="tbl-scroll" role="region">
           <table class="tbl" id="scroll-table">
             <colgroup>
-              <col style="width: 32%">
+              <col style="width: 34px">
+              <col style="width: 30%">
               <col style="width: 32%">
               <col style="width: 22%">
-              <col style="width: 14%">
+              <col style="width: 16%">
             </colgroup>
             <thead><tr>
+              <th style="text-align:center"><input type="checkbox" id="scroll-select-all" title="Pilih semua sesi di tampilan ini" onchange="toggleAllScrollSelect(this.checked)"></th>
               <th>Pengunjung & IP</th>
               <th>Sumber & Halaman</th>
               <th>Kedalaman Scroll (Max Depth)</th>
@@ -1487,6 +1494,8 @@ const State = {
   trafficSearch: '',
   scrollSourceFilter: 'all',
   scrollSearch: '',
+  selectedTrafficIds: new Set(),
+  selectedScrollSessionIds: new Set(),
   armadaStatus: 'all',
   armadaSearch: '',
   chartRange: { ads: '7d', seo: '7d' },
@@ -2774,7 +2783,6 @@ function renderCrmTable() {
   }).join('');
 }
 
-
 /* ============================================================
    RADAR MAP SYSTEM (JABODETABEK, JABAR, JATENG, JATIM)
    ============================================================ */
@@ -3401,6 +3409,9 @@ function renderTraffic() {
   const mobileCount = tr.filter(t => /mobile|iphone|android|ipad/i.test(t.device)).length;
   const desktopCount = tr.filter(t => !/mobile|iphone|android|ipad/i.test(t.device)).length;
 
+  const referral = tr.filter(t => t.source === 'REFERRAL').length;
+  const campaign = tr.filter(t => t.source === 'CAMPAIGN').length;
+
   const filters = [
     { key:'all', label:`Semua (${tr.length})` },
     { key:'WA', label:`Chat WA (${chats})` },
@@ -3412,8 +3423,8 @@ function renderTraffic() {
     { key:'MEDSOS', label:`Medsos (${medsos})` },
     { key:'QR', label:`📷 QR Code (${qrEvents})` },
     { key:'DIRECT', label:`Direct (${direct})` },
-    { key:'REFERRAL', label:'Referral' },
-    { key:'CAMPAIGN', label:'Kampanye UTM' },
+    { key:'REFERRAL', label:`Referral (${referral})` },
+    { key:'CAMPAIGN', label:`Kampanye UTM (${campaign})` },
     { key:'FRAUD', label:`Fraud (${fraud})` }
   ];
   $('#traffic-filters').innerHTML = filters.map(f =>
@@ -3503,9 +3514,13 @@ function renderTrafficTable() {
   }
 
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="7" class="empty"><div class="empty-title">Belum ada log</div><div class="empty-desc">Ubah filter atau kata kunci pencarian</div></td></tr>`;
+    window._renderedTrafficIds = [];
+    updateTrafficBulkBar();
+    tbody.innerHTML = `<tr><td colspan="4" class="empty"><div class="empty-title">Belum ada log</div><div class="empty-desc">Ubah filter atau kata kunci pencarian</div></td></tr>`;
     return;
   }
+
+  window._renderedTrafficIds = list.map(t => t.eventId).filter(Boolean);
 
   tbody.innerHTML = list.map(t => {
     const eventBadge = t.event === 'Klik WhatsApp' || t.event === 'Chat WhatsApp'
@@ -3544,7 +3559,12 @@ function renderTrafficTable() {
         '</select>'
       : '';
 
+    const isChecked = t.eventId && State.selectedTrafficIds.has(t.eventId);
+
     return '<tr class="static" style="cursor:pointer;' + (t.fraud?'background:rgba(190,18,60,.03)':'') + '" onclick="openTrafficDetail(\'' + esc(t.eventId || t.id) + '\')">' +
+      '<td style="text-align:center" onclick="event.stopPropagation()">' +
+        (t.eventId ? '<input type="checkbox" class="traffic-row-cb" ' + (isChecked ? 'checked ' : '') + 'onchange="toggleTrafficSelect(\'' + esc(t.eventId) + '\', this.checked)">' : '') +
+      '</td>' +
       '<td>' +
         '<div style="display:flex;align-items:center;gap:6px">' +
           '<span class="badge mono neutral" style="font-size:11px;font-weight:700;padding:2px 6px">' + esc(t.ip) + '</span>' +
@@ -3572,6 +3592,44 @@ function renderTrafficTable() {
       '</td>' +
     '</tr>';
   }).join('');
+  updateTrafficBulkBar();
+}
+
+function toggleTrafficSelect(eventId, checked) {
+  if (!eventId) return;
+  if (checked) State.selectedTrafficIds.add(eventId);
+  else State.selectedTrafficIds.delete(eventId);
+  updateTrafficBulkBar();
+}
+
+function toggleAllTrafficSelect(checked) {
+  const ids = window._renderedTrafficIds || [];
+  ids.forEach(id => {
+    if (checked) State.selectedTrafficIds.add(id);
+    else State.selectedTrafficIds.delete(id);
+  });
+  $$('.traffic-row-cb').forEach(cb => { cb.checked = checked; });
+  updateTrafficBulkBar();
+}
+
+function updateTrafficBulkBar() {
+  const btn = $('#traffic-bulk-del-btn');
+  const cnt = $('#traffic-sel-count');
+  const size = State.selectedTrafficIds.size;
+  if (btn && cnt) {
+    cnt.textContent = size;
+    btn.style.display = size > 0 ? 'inline-flex' : 'none';
+  }
+  const allCb = $('#traffic-select-all');
+  const rendered = window._renderedTrafficIds || [];
+  if (allCb) {
+    allCb.checked = rendered.length > 0 && rendered.every(id => State.selectedTrafficIds.has(id));
+  }
+}
+
+function deleteSelectedTraffic() {
+  const ids = Array.from(State.selectedTrafficIds);
+  if (ids.length) deleteTrafficRows(ids, false);
 }
 
 function formatDeviceDisplay(deviceStr) {
@@ -3730,13 +3788,20 @@ function deleteTrafficRows(eventIds, closeDetailModal = false) {
   const ids = (eventIds || []).filter(Boolean);
   if (!ids.length) return;
   const msg = ids.length > 1
-    ? `Hapus ${ids.length} log event dari sesi ini secara permanen di Google Sheets?`
-    : 'Hapus log kunjungan ini secara permanen dari Google Sheets?';
-  if (!confirm(msg)) return;
+    ? `Hapus ${ids.length} log event dari sesi ini secara permanen di Google Sheets?\n\nKetik "hapus" untuk mengonfirmasi:`
+    : 'Hapus log kunjungan ini secara permanen di Google Sheets?\n\nKetik "hapus" untuk mengonfirmasi:';
+  const typed = prompt(msg);
+  if (typed === null) return;
+  if (typed.trim().toLowerCase() !== 'hapus') {
+    toast('Penghapusan dibatalkan (ketik "hapus" untuk konfirmasi).', 'info');
+    return;
+  }
 
   if (!IS_HOSTED_DASHBOARD) {
     const idSet = new Set(ids);
     DATA.trafficLogs = (DATA.trafficLogs || []).filter(item => !idSet.has(item.eventId));
+    ids.forEach(id => State.selectedTrafficIds.delete(id));
+    State.selectedScrollSessionIds.clear();
     if (closeDetailModal) closeTrafficDetailModal();
     renderCurrent();
     toast(`${ids.length} log dihapus (mode preview lokal).`, 'info');
@@ -3746,6 +3811,8 @@ function deleteTrafficRows(eventIds, closeDetailModal = false) {
   runDashboardCall('deleteTrafficEvents', [ids], res => {
     const idSet = new Set(ids);
     DATA.trafficLogs = (DATA.trafficLogs || []).filter(item => !idSet.has(item.eventId));
+    ids.forEach(id => State.selectedTrafficIds.delete(id));
+    State.selectedScrollSessionIds.clear();
     if (closeDetailModal) closeTrafficDetailModal();
     renderCurrent();
     renderOverview();
@@ -3871,21 +3938,28 @@ function renderScrollSection() {
   
   // Kelompokkan event ke dalam sesi pengunjung unik (Deduplikasi Sesi)
   const allSessions = groupEventsIntoSessions(allEvents);
+  const cnt = src => allSessions.filter(s => s.source === src).length;
   const qrSessions = allSessions.filter(s => (s.utmMedium || '').toLowerCase().includes('qr')).length;
 
-  // Render Filter Tabs (Mencakup semua 8 sumber trafik + YouTube + QR)
+  // Render Filter Tabs (Semua sumber menampilkan jumlah sesinya)
   const filters = [
-    { key: 'all', label: 'Semua Sumber' },
-    { key: 'ADS', label: 'Google Ads' },
-    { key: 'SEO', label: 'SEO Google' },
-    { key: 'MAPS', label: 'Google Maps' },
-    { key: 'INSTAGRAM', label: 'Instagram' },
-    { key: 'TIKTOK', label: 'TikTok' },
-    { key: 'FACEBOOK', label: 'Facebook' },
-    { key: 'YOUTUBE', label: 'YouTube' },
-    { key: 'WHATSAPP', label: 'WhatsApp' },
+    { key: 'all', label: `Semua Sumber (${allSessions.length})` },
+    { key: 'ADS', label: `Google Ads (${cnt('ADS')})` },
+    { key: 'SEO', label: `SEO Google (${cnt('SEO')})` },
+    { key: 'MAPS', label: `Google Maps (${cnt('MAPS')})` },
+    { key: 'INSTAGRAM', label: `Instagram (${cnt('INSTAGRAM')})` },
+    { key: 'TIKTOK', label: `TikTok (${cnt('TIKTOK')})` },
+    { key: 'FACEBOOK', label: `Facebook (${cnt('FACEBOOK')})` },
+    { key: 'YOUTUBE', label: `YouTube (${cnt('YOUTUBE')})` },
+    { key: 'WHATSAPP', label: `WhatsApp (${cnt('WHATSAPP')})` },
+    { key: 'OLX', label: `OLX (${cnt('OLX')})` },
+    { key: 'LINKEDIN', label: `LinkedIn (${cnt('LINKEDIN')})` },
+    { key: 'TELEGRAM', label: `Telegram (${cnt('TELEGRAM')})` },
+    { key: 'THREADS', label: `Threads (${cnt('THREADS')})` },
     { key: 'QR', label: `📷 QR Code (${qrSessions})` },
-    { key: 'DIRECT', label: 'Direct' }
+    { key: 'DIRECT', label: `Direct (${cnt('DIRECT')})` },
+    { key: 'CAMPAIGN', label: `Kampanye UTM (${cnt('CAMPAIGN')})` },
+    { key: 'REFERRAL', label: `Referral (${cnt('REFERRAL')})` }
   ];
   const filterContainer = $('#scroll-filters');
   if (filterContainer) {
@@ -3896,16 +3970,11 @@ function renderScrollSection() {
 
   // Filter sesi berdasarkan sumber yang dipilih
   let sessionList = allSessions.slice();
-  if (State.scrollSourceFilter === 'ADS') sessionList = sessionList.filter(s => s.source === 'ADS');
-  else if (State.scrollSourceFilter === 'SEO') sessionList = sessionList.filter(s => s.source === 'SEO');
-  else if (State.scrollSourceFilter === 'MAPS') sessionList = sessionList.filter(s => s.source === 'MAPS');
-  else if (State.scrollSourceFilter === 'INSTAGRAM') sessionList = sessionList.filter(s => s.source === 'INSTAGRAM');
-  else if (State.scrollSourceFilter === 'TIKTOK') sessionList = sessionList.filter(s => s.source === 'TIKTOK');
-  else if (State.scrollSourceFilter === 'FACEBOOK') sessionList = sessionList.filter(s => s.source === 'FACEBOOK');
-  else if (State.scrollSourceFilter === 'YOUTUBE') sessionList = sessionList.filter(s => s.source === 'YOUTUBE');
-  else if (State.scrollSourceFilter === 'WHATSAPP') sessionList = sessionList.filter(s => s.source === 'WHATSAPP');
-  else if (State.scrollSourceFilter === 'QR') sessionList = sessionList.filter(s => (s.utmMedium || '').toLowerCase().includes('qr'));
-  else if (State.scrollSourceFilter === 'DIRECT') sessionList = sessionList.filter(s => s.source === 'DIRECT');
+  if (State.scrollSourceFilter === 'QR') {
+    sessionList = sessionList.filter(s => (s.utmMedium || '').toLowerCase().includes('qr'));
+  } else if (State.scrollSourceFilter && State.scrollSourceFilter !== 'all') {
+    sessionList = sessionList.filter(s => s.source === State.scrollSourceFilter);
+  }
 
   // Metrik per sesi pengunjung
   const total = sessionList.length;
@@ -4058,9 +4127,18 @@ function renderScrollTable(sessionList) {
   }
 
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="4" class="empty"><div class="empty-title">Belum ada sesi scroll</div><div class="empty-desc">Pengunjung yang melakukan scroll akan otomatis tercatat per sesi di sini</div></td></tr>`;
+    window._renderedScrollSessions = [];
+    window._scrollSessionEventMap = {};
+    updateScrollBulkBar();
+    tbody.innerHTML = `<tr><td colspan="5" class="empty"><div class="empty-title">Belum ada sesi scroll</div><div class="empty-desc">Pengunjung yang melakukan scroll akan otomatis tercatat per sesi di sini</div></td></tr>`;
     return;
   }
+
+  window._renderedScrollSessions = list.map(s => s.sessionId);
+  window._scrollSessionEventMap = {};
+  list.forEach(s => {
+    window._scrollSessionEventMap[s.sessionId] = (s.events || []).map(e => e.eventId).filter(Boolean);
+  });
 
   const sourceMeta = {
     ADS: { label: 'Google Ads', className: 'maroon' },
@@ -4113,8 +4191,13 @@ function renderScrollTable(sessionList) {
       ? `<div style="font-size:9px;color:var(--fg-3);margin-top:3px;font-family:monospace">Tahapan: ${t.milestones.map(m => m + '%').join(' → ')}</div>`
       : '';
 
+    const isChecked = State.selectedScrollSessionIds.has(t.sessionId);
+
     return `
       <tr>
+        <td style="text-align:center">
+          <input type="checkbox" class="scroll-row-cb" ${isChecked ? 'checked' : ''} onchange="toggleScrollSelect('${esc(t.sessionId)}', this.checked)">
+        </td>
         <td>
           <span class="badge mono neutral" style="font-size:11px;font-weight:700;padding:2px 6px">${esc(t.ip)}</span>
           <div style="font-size:9.5px;color:var(--fg-3);margin-top:2px;line-height:1.2">${esc(t.loc || '-')} · ${esc(String(t.device || '').split('·')[0].trim())}</div>
@@ -4147,6 +4230,48 @@ function renderScrollTable(sessionList) {
       </tr>
     `;
   }).join('');
+  updateScrollBulkBar();
+}
+
+function toggleScrollSelect(sessionId, checked) {
+  if (!sessionId) return;
+  if (checked) State.selectedScrollSessionIds.add(sessionId);
+  else State.selectedScrollSessionIds.delete(sessionId);
+  updateScrollBulkBar();
+}
+
+function toggleAllScrollSelect(checked) {
+  const ids = window._renderedScrollSessions || [];
+  ids.forEach(id => {
+    if (checked) State.selectedScrollSessionIds.add(id);
+    else State.selectedScrollSessionIds.delete(id);
+  });
+  $$('.scroll-row-cb').forEach(cb => { cb.checked = checked; });
+  updateScrollBulkBar();
+}
+
+function updateScrollBulkBar() {
+  const btn = $('#scroll-bulk-del-btn');
+  const cnt = $('#scroll-sel-count');
+  const size = State.selectedScrollSessionIds.size;
+  if (btn && cnt) {
+    cnt.textContent = size;
+    btn.style.display = size > 0 ? 'inline-flex' : 'none';
+  }
+  const allCb = $('#scroll-select-all');
+  const rendered = window._renderedScrollSessions || [];
+  if (allCb) {
+    allCb.checked = rendered.length > 0 && rendered.every(id => State.selectedScrollSessionIds.has(id));
+  }
+}
+
+function deleteSelectedScroll() {
+  const map = window._scrollSessionEventMap || {};
+  const allEventIds = [];
+  State.selectedScrollSessionIds.forEach(sessId => {
+    (map[sessId] || []).forEach(evId => allEventIds.push(evId));
+  });
+  if (allEventIds.length) deleteTrafficRows(allEventIds, false);
 }
 
 function exportScrollCSV() {

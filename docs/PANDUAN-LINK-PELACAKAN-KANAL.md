@@ -13,7 +13,7 @@ Dokumen ini berisi **daftar link resmi berlabel pelacakan (UTM Tagging & QR Code
 
 | No | Platform / Kanal | Penempatan / Format | Link Resmi Siap Pakai (Tinggal Copy) | Tampilan Badge di Dasbor |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | **Google Maps (GMB)** | Kolom "Situs Web" Profil GMB | `https://asevenpile.com/area-layanan/bore-pile/bekasi/?utm_source=google_maps&utm_medium=organic` | `[Google Maps]` `[🌱 Organik]` |
+| **1** | **Google Maps (GMB)** | Kolom "Situs Web" Profil GMB | `https://asevenpile.com/?utm_source=google_maps&utm_medium=organic&utm_campaign=gbp_listing` | `[Google Maps (GMB)]` `[🌱 Organik]` `[🏷 gbp_listing]` |
 | **2** | **Google Maps (GMB)** | Update / Postingan Profil Bisnis | `https://asevenpile.com/?utm_source=google_maps&utm_medium=post` | `[Google Maps]` `[📝 Postingan]` |
 | **3** | **Google Maps (GMB)** | QR Code (Plang Kantor / Meja) | `https://asevenpile.com/area-layanan/bore-pile/bekasi/?utm_source=google_maps&utm_medium=qr` | `[Google Maps]` `[📷 QR Code]` |
 | **4** | **Instagram** | Link Bio Profil (@asevenpile) | `https://asevenpile.com/?utm_source=instagram&utm_medium=bio` | `[Instagram]` `[🔗 Bio Link]` |
@@ -28,9 +28,9 @@ Dokumen ini berisi **daftar link resmi berlabel pelacakan (UTM Tagging & QR Code
 | **13** | **YouTube** | Deskripsi Video Proyek / Shorts | `https://asevenpile.com/?utm_source=youtube&utm_medium=video` | `[YouTube]` `[▶ Video]` |
 | **14** | **YouTube** | Tab Komunitas / Postingan YouTube | `https://asevenpile.com/?utm_source=youtube&utm_medium=story` | `[YouTube]` `[⚡ Story Link]` |
 | **15** | **YouTube** | **QR Code** (End Screen / Closing Video) | `https://asevenpile.com/?utm_source=youtube&utm_medium=qr` | `[YouTube]` `[📷 QR Code]` |
-| **16** | **WhatsApp Business** | Pesan Sambutan / Chat / Katalog | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=chat` | `[Link WA]` `[💬 Chat WA]` |
-| **17** | **WhatsApp Business** | Status / Story WhatsApp | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=story` | `[Link WA]` `[⚡ Story Link]` |
-| **18** | **WhatsApp Business** | **QR Code** (Kop Surat / Brosur Chat) | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=qr` | `[Link WA]` `[📷 QR Code]` |
+| **16** | **WhatsApp Business** | Pesan Sambutan / Chat / Katalog | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=chat` | `[WhatsApp]` `[💬 Dari Chat WA]` |
+| **17** | **WhatsApp Business** | Status / Story WhatsApp | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=story` | `[WhatsApp]` `[⚡ Story Link]` |
+| **18** | **WhatsApp Business** | **QR Code** (Kop Surat / Brosur Chat) | `https://asevenpile.com/?utm_source=whatsapp&utm_medium=qr` | `[WhatsApp]` `[📷 QR Code]` |
 | **19** | **OLX Indonesia** | Deskripsi Iklan Jasa OLX | `https://asevenpile.com/?utm_source=olx&utm_medium=listing` | `[OLX]` `[📋 Listing Iklan]` |
 | **20** | **LinkedIn** | Profil Perusahaan / Bio | `https://asevenpile.com/?utm_source=linkedin&utm_medium=bio` | `[LinkedIn]` `[🔗 Bio Link]` |
 | **21** | **LinkedIn** | Postingan / Artikel LinkedIn | `https://asevenpile.com/?utm_source=linkedin&utm_medium=post` | `[LinkedIn]` `[📝 Postingan]` |
@@ -45,11 +45,11 @@ Dokumen ini berisi **daftar link resmi berlabel pelacakan (UTM Tagging & QR Code
 ---
 
 ## 1. Google Maps (Google Profil Bisnis / GMB)
-Karena pool alat dan workshop fisik ASeven Pile berlokasi di **Setia Asih, Kec. Tarumajaya, Kabupaten Bekasi**, maka link website profil Google Maps **diarahkan langsung ke halaman Bekasi** agar selaras dengan data geolokasi Google Local Pack:
+Meskipun gudang/pool alat berlokasi di **Bekasi**, link utama **"Situs Web"** pada profil Google Maps diarahkan ke **Beranda (`https://asevenpile.com/`)** agar calon klien dari seluruh Jabodetabek langsung melihat profil perusahaan, armada lengkap, dan peta jangkauan. Halaman `/area-layanan/bore-pile/bekasi/` dapat dipakai untuk update/postingan lokal Bekasi:
 
-### A. Link Profil Website Google Maps:
+### A. Link Profil Website Google Maps (Utama):
 ```text
-https://asevenpile.com/area-layanan/bore-pile/bekasi/?utm_source=google_maps&utm_medium=organic
+https://asevenpile.com/?utm_source=google_maps&utm_medium=organic&utm_campaign=gbp_listing
 ```
 *Pasang di: Google Business Profile Manager > Edit Profil > Kontak > Situs Web.*
 
@@ -162,29 +162,7 @@ https://asevenpile.com/?utm_source=whatsapp&utm_medium=qr
 
 ---
 
-## 7. WhatsApp Business (Pesan Otomatis, Broadcast, Status)
-### A. Pesan Sambutan Otomatis (Greeting Message) & Chat:
-```text
-https://asevenpile.com/?utm_source=whatsapp&utm_medium=chat
-```
-*Contoh pesan sambutan otomatis:*
-> *"Halo! Terima kasih telah menghubungi ASeven Pile (Spesialis Pondasi Bore Pile & Strauss Pile Jabodetabek). Untuk melihat profil armada, dokumentasi proyek, dan simulasi biaya, silakan kunjungi website resmi kami di:*  
-> `https://asevenpile.com/?utm_source=whatsapp&utm_medium=chat`  
-> *Tim kami akan segera membalas pesan Anda."*
-
-### B. Link Status / Story WhatsApp:
-```text
-https://asevenpile.com/?utm_source=whatsapp&utm_medium=story
-```
-
-### C. Link untuk QR Code WhatsApp (Kop Surat / Dokumen Penawaran):
-```text
-https://asevenpile.com/?utm_source=whatsapp&utm_medium=qr
-```
-
----
-
-## 8. OLX Indonesia & Portal Iklan Jasa
+## 7. OLX Indonesia & Portal Iklan Jasa
 ### Link Deskripsi Iklan Jasa OLX:
 ```text
 https://asevenpile.com/?utm_source=olx&utm_medium=listing
@@ -193,7 +171,7 @@ https://asevenpile.com/?utm_source=olx&utm_medium=listing
 
 ---
 
-## 9. LinkedIn
+## 8. LinkedIn
 ### A. Link Bio Profil LinkedIn Perusahaan / Pribadi:
 ```text
 https://asevenpile.com/?utm_source=linkedin&utm_medium=bio
@@ -206,7 +184,7 @@ https://asevenpile.com/?utm_source=linkedin&utm_medium=post
 
 ---
 
-## 10. Telegram & Threads
+## 9. Telegram & Threads
 ### A. Link Bio / Info Channel Telegram:
 ```text
 https://asevenpile.com/?utm_source=telegram&utm_medium=channel
@@ -224,7 +202,7 @@ https://asevenpile.com/?utm_source=threads&utm_medium=bio
 
 ---
 
-## 11. Media Fisik / Lapangan (Spanduk Proyek, Kartu Nama, Brosur)
+## 10. Media Fisik / Lapangan (Spanduk Proyek, Kartu Nama, Brosur)
 
 Semua link di bawah ini dirancang khusus untuk dijadikan **QR Code Cetak**:
 
@@ -247,7 +225,7 @@ https://asevenpile.com/?utm_source=brochure&utm_medium=qr&utm_campaign=brosur_la
 
 ---
 
-## 12. Google Ads (Iklan Berbayar)
+## 11. Google Ads (Iklan Berbayar)
 ### Link yang Dipasang di Final URL Iklan:
 ```text
 https://asevenpile.com/area-layanan/bore-pile/jakarta/
@@ -261,7 +239,7 @@ https://asevenpile.com/area-layanan/bore-pile/jakarta/
 
 ---
 
-## 13. 🚀 Panduan Deep Linking (Mengarahkan ke Halaman Spesifik Layanan & Wilayah)
+## 12. 🚀 Panduan Deep Linking (Mengarahkan ke Halaman Spesifik Layanan & Wilayah)
 
 Jika Anda membuat konten khusus yang membahas **layanan tertentu** atau **wilayah tertentu**, jangan arahkan ke beranda utama (`/`), melainkan arahkan langsung ke halaman terkait dengan menambahkan parameter pelacakan yang sama di ujung URL:
 
@@ -318,8 +296,8 @@ Untuk mengubah link-link QR di atas menjadi gambar kode barcode QR:
 
 Dasbor ASeven Pile telah diupdate untuk mendukung seluruh parameter di atas:
 1. **Identifikasi Badge Ganda Otomatis:**
-   * Menampilkan badge platform asal: `Google Ads`, `SEO Google`, `Google Maps`, `Instagram`, `TikTok`, `Facebook`, `YouTube`, `Link WA`, `OLX`, `LinkedIn`, `Telegram`, `Threads`, atau `Direct`.
-   * Menampilkan badge penempatan spesifik: `📷 QR Code`, `🔗 Bio Link`, `⚡ Story Link`, `▶ Video`, `💬 Chat WA`, `📋 Listing Iklan`, `📝 Postingan`, `📢 Channel`, `📄 Halaman`, atau `🌱 Organik`.
+   * Menampilkan badge platform asal: `Google Ads`, `SEO Google`, `Google Maps (GMB)`, `Instagram`, `TikTok`, `Facebook`, `YouTube`, `WhatsApp`, `OLX`, `LinkedIn`, `Telegram`, `Threads`, atau `Direct`.
+   * Menampilkan badge penempatan spesifik: `📷 QR Code`, `🔗 Bio Link`, `⚡ Story Link`, `▶ Video`, `💬 Dari Chat WA`, `📋 Listing Iklan`, `📝 Postingan`, `📢 Channel`, `📄 Halaman`, atau `🌱 Organik`.
 2. **Tab Filter Cepat:**
    * Tombol filter **📷 QR Code** di Log Trafik dan Analitik Scroll Depth untuk melihat semua pengunjung hasil scan QR secara instan.
    * Tab filter khusus untuk **Medsos & Omnichannel** (mencakup IG, TikTok, FB, YT, WA, OLX, LinkedIn, Telegram).

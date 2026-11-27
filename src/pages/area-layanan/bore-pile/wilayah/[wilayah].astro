@@ -1,0 +1,160 @@
+---
+import LocalSEOLayout from '../../../../components/layout/LocalSEOLayout.astro';
+import FAQSection from '../../../../components/ui/FAQSection.astro';
+import PremiumCTA from '../../../../components/ui/PremiumCTA.astro';
+import { WILAYAH_PAGES, wilayahUrl } from '../../../../data/wilayah';
+import { PROJECTS } from '../../../../data/projects';
+import { siteConfig } from '../../../../data/site.config';
+
+export async function getStaticPaths() {
+  return WILAYAH_PAGES.map((w) => ({
+    params: { wilayah: w.slug },
+    props: { w },
+  }));
+}
+
+const { w } = Astro.props;
+
+const parentUrl = `/area-layanan/${w.service}/${w.parent}`;
+const pageUrl = `${siteConfig.url}${wilayahUrl(w)}`;
+const project = (PROJECTS[w.parent] || []).find(
+  (p) => (p.service ?? 'borepile') === 'borepile' && p.area.includes(w.projectArea)
+);
+
+const breadcrumbs = [
+  { name: 'Beranda', item: siteConfig.url },
+  { name: 'Area Layanan', item: `${siteConfig.url}/area-layanan` },
+  { name: 'Bore Pile', item: `${siteConfig.url}/area-layanan/bore-pile` },
+  { name: w.parentName, item: `${siteConfig.url}${parentUrl}` },
+  { name: w.name, item: pageUrl },
+];
+---
+
+<LocalSEOLayout
+  title={w.title}
+  h1={w.h1}
+  description={w.description}
+  city={w.name}
+  serviceName="Bore Pile"
+  pathContext="bore-pile"
+  pageUrl={pageUrl}
+  customBreadcrumbs={breadcrumbs}
+  faqs={w.faqs}
+  skipProductSchema={true}
+  heroImage={project?.img}
+>
+  <Fragment slot="after-date">
+    <p class="ls-intro-p">{w.intro}</p>
+    <div class="ls-w-facts">
+      {w.facts.map((fact) => (
+        <div class="ls-w-fact">
+          <span class="ls-w-fact-label">{fact.label}</span>
+          <span class="ls-w-fact-value">{fact.value}</span>
+        </div>
+      ))}
+    </div>
+  </Fragment>
+
+  <section class="container ls-section" id="proyek">
+    <h2 class="ls-w-h2">Proyek Bore Pile di {w.name}</h2>
+    {project ? (
+      <>
+        <div class="ls-w-project">
+          <div class="ls-w-project-body">
+            <p class="ls-w-project-area">{project.area}</p>
+            <ul class="ls-w-spec">
+              <li>
+                <span>Lokasi</span>
+                <span>{project.area}</span>
+              </li>
+              <li>
+                <span>Spesifikasi</span>
+                <span>
+                  <Fragment
+                    set:html={
+                      project.customSpec ??
+                      `Diameter ${project.diameterCm} cm, kedalaman ${project.depthM} m`
+                    }
+                  />
+                </span>
+              </li>
+              <li>
+                <span>Metode</span>
+                <span>{project.method}</span>
+              </li>
+            </ul>
+          </div>
+          <p class="ls-w-note">
+            {w.projectNote} Foto dokumentasinya ada di bagian atas halaman ini.
+          </p>
+        </div>
+        <p class="ls-w-linkline">
+          <a href={`${parentUrl}#galeri`}>
+            Lihat dokumentasi proyek bore pile {w.parentName} lainnya
+          </a>
+        </p>
+      </>
+    ) : (
+      <p class="ls-w-sub">Belum ada dokumentasi proyek di {w.name}.</p>
+    )}
+  </section>
+
+  <section class="container ls-section" id="akses">
+    <h2 class="ls-w-h2">Akses &amp; Mobilisasi Alat</h2>
+    <ul class="ls-sensible-list">
+      {w.access.map((paragraph) => (
+        <li>{paragraph}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container ls-section" id="tanah">
+    <h2 class="ls-w-h2">Kondisi Tanah di {w.name}</h2>
+    <p class="ls-soil-note" set:html={w.soil} />
+    <p class="ls-w-linkline">
+      <a href={parentUrl}>
+        Baca kondisi tanah dan metode pengeboran {w.parentName} selengkapnya
+      </a>
+    </p>
+  </section>
+
+  <section class="container ls-section" id="wilayah">
+    <h2 class="ls-w-h2">Kecamatan yang Dilayani</h2>
+    <p class="ls-w-sub">
+      {w.areas.length} kecamatan di {w.name} sudah masuk wilayah layanan. Untuk proyek di luar
+      daftar ini, lihat <a href={parentUrl}>halaman bore pile Jakarta</a>.
+    </p>
+    <div class="ls-area-chips">
+      {w.areas.map((area) => (
+        <span class="ls-area-chip">{area}</span>
+      ))}
+    </div>
+  </section>
+
+  <section class="container ls-section" id="informasi">
+    <h2 class="ls-w-h2">Informasi Harga &amp; Metode</h2>
+    <p class="ls-w-sub">
+      Halaman ini hanya membahas wilayah. Harga per diameter, metode pengeboran, dan SOP
+      pengerjaan ada di halaman kota {w.parentName}.
+    </p>
+    <ul class="ls-w-next">
+      <li><a href={`${parentUrl}#harga`}>Harga bore pile Jakarta per diameter</a></li>
+      <li><a href={`${parentUrl}#kalkulator`}>Kalkulator estimasi biaya bore pile</a></li>
+      <li><a href={parentUrl}>Kondisi tanah dan metode pengeboran {w.parentName}</a></li>
+      <li><a href={`/area-layanan/strauss-pile/${w.parent}`}>Strauss pile manual untuk gang sempit</a></li>
+    </ul>
+  </section>
+
+  <FAQSection
+    title={`Pertanyaan Seputar Bore Pile di ${w.name}`}
+    subtitle="Akses, harga, dan kondisi tanah setempat."
+    faqs={w.faqs}
+  />
+
+  <PremiumCTA
+    title="Konsultasi & Survei Lokasi"
+    subtitle={`Hubungi kami via WhatsApp untuk konsultasi proyek dan penjadwalan survei di ${w.name}.`}
+    buttonText="WhatsApp"
+    waMessage={w.waMessage}
+  />
+</LocalSEOLayout>

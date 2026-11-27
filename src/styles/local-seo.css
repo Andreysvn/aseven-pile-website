@@ -804,3 +804,180 @@
   padding-top: 12px;
   border: none;
 }
+
+/* ============================================================
+   Halaman wilayah (kota administrasi / kecamatan)
+   ============================================================ */
+
+.ls-w-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 20px 0 4px;
+}
+
+.ls-w-fact {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.ls-w-fact-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.ls-w-fact-value {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.ls-w-h2 {
+  font-size: 1.5rem;
+  color: #0f172a;
+  margin: 0 0 16px;
+}
+
+.ls-w-sub {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  margin: 0 0 16px;
+}
+
+.ls-w-sub a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.ls-w-project {
+  display: grid;
+  gap: 18px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+@media (min-width: 860px) {
+  .ls-w-project {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: start;
+  }
+}
+
+.ls-w-project-body {
+  padding: 0;
+}
+
+.ls-w-project-area {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0 0 4px;
+}
+
+.ls-w-spec {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ls-w-spec li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 0.9rem;
+}
+
+.ls-w-spec li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ls-w-spec span:first-child {
+  color: #64748b;
+}
+
+.ls-w-spec span:last-child {
+  color: #0f172a;
+  font-weight: 600;
+  text-align: right;
+}
+
+.ls-w-note {
+  margin: 0;
+  padding: 12px 14px;
+  background: #fff7ed;
+  border-left: 3px solid var(--color-primary);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.ls-w-linkline {
+  margin: 16px 0 0;
+  font-size: 0.92rem;
+}
+
+.ls-w-linkline a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.ls-w-next {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ls-w-next a {
+  display: block;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.ls-w-next a:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.ls-area-card h3 a {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ls-area-card h3 a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 720px) {
+  .ls-w-next {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
