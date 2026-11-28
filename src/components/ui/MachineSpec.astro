@@ -15,7 +15,7 @@ const cityObj = typeof city === 'string' ? { name: city, slug: city.toLowerCase(
 <section class="ls-section machine-spec-section">
   {isBore ? (
     <>
-      <h2 class="ls-mach-title">Kapasitas Mesin & Karakteristik Tanah di {cityName}</h2>
+      <h2 class="ls-mach-title">Kapasitas Mesin Bore Pile di {cityName}</h2>
       <p class="ls-mach-p">
         Banyak klien di <strong>{cityName}</strong> menanyakan seberapa dalam pengeboran pondasi bore pile dapat dikerjakan dengan alat mini crane. Pada praktiknya, kedalaman dan target pengeboran sangat bergantung pada letak lapisan tanah keras serta rekomendasi perencana struktur proyek, bukan sekadar panjang tiang atau pipa bor. Mesin bore pile mini crane dirancang untuk mengebor menembus lapisan tanah lunak hingga mencapai daya dukung tanah keras yang diisyaratkan dalam hasil uji penyelidikan tanah (sondir).
       </p>
@@ -25,31 +25,21 @@ const cityObj = typeof city === 'string' ? { name: city, slug: city.toLowerCase(
       <p class="ls-mach-p">
         Metode pengeboran disesuaikan dengan kondisi tanah di lapangan. Pada kondisi tanah berair atau muka air tanah tinggi, kami menerapkan metode <em>wash boring</em> (bor basah) dengan sirkulasi air untuk menstabilkan dinding lubang agar tidak longsor. Sedangkan pada tanah lempung yang relatif stabil dan kering, dapat diaplikasikan <em>dry boring</em> (bor kering). Seluruh proses pengecoran menggunakan sistem Pipa Tremi dari dasar lubang bor, memastikan adukan beton padat murni tanpa tercampur lumpur atau air tanah.
       </p>
-
-      <SoilCharacter city={cityObj} service="borepile" standalone={false} />
-
-      <p class="ls-mach-p" style="margin-top: 16px;">
-        Karakteristik tanah yang spesifik di {cityName} inilah yang membuat pemilihan metode kerja dan kedalaman pondasi perlu merujuk pada data penyelidikan tanah proyek, bukan digeneralisasi.
-      </p>
     </>
   ) : (
     <>
-      <h2 class="ls-mach-title">Kapasitas & Karakteristik Tanah Strauss Pile di {cityName}</h2>
+      <h2 class="ls-mach-title">Kapasitas Strauss Pile Manual di {cityName}</h2>
       <p class="ls-mach-p">
         Untuk pekerjaan strauss pile manual di <strong>{cityName}</strong>, pengeboran dilakukan menggunakan tenaga manusia dan peralatan tripod auger ringkas. Tanpa menggunakan mesin maupun alat berat, prosesnya bebas dari getaran tanah dan suara bising sehingga sangat cocok untuk proyek perumahan padat penduduk atau pagar yang berbatasan langsung dengan tembok tetangga.
       </p>
       <p class="ls-mach-p">
         Kapasitas pengeboran strauss pile manual dapat mencapai kedalaman 6 hingga 8 meter (tergantung kedalaman lapisan tanah keras di lokasi) dengan pilihan diameter 20 cm, 25 cm, 30 cm, hingga 40 cm. Rangkaian alat tripod sangat mudah dibongkar-pasang sehingga dapat dibawa masuk melewati gang sempit berukuran 1 meter maupun pintu masuk rumah, dengan batas minimum order pekerjaan sebesar 100 meter lari (m&sup1;).
       </p>
-
-      <SoilCharacter city={cityObj} service="strauss" standalone={false} />
-
-      <p class="ls-mach-p" style="margin-top: 16px;">
-        Karakteristik inilah yang membuat pemilihan metode pengeboran dan kedalaman pondasi tidak bisa disamaratakan antara satu lokasi dengan lokasi lainnya.
-      </p>
     </>
   )}
 </section>
+
+<SoilCharacter city={cityObj} service={isBore ? "borepile" : "strauss"} standalone={true} />
 
 <style>
   .machine-spec-section {

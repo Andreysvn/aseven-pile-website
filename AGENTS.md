@@ -22,7 +22,6 @@ src/
 │   │   ├── [kota].astro                # hub kota (direktori layanan)
 │   │   ├── bore-pile/index.astro       # hub layanan bore pile (daftar kota)
 │   │   ├── bore-pile/[kota].astro      # ★ HALAMAN MONEY: jasa bore pile per kota
-│   │   ├── bore-pile/wilayah/[wilayah].astro # halaman wilayah (kotamadya/kecamatan)
 │   │   ├── strauss-pile/index.astro    # hub layanan strauss pile
 │   │   └── strauss-pile/[kota].astro   # ★ halaman money: strauss pile per kota
 │   ├── harga/
@@ -39,7 +38,6 @@ src/
     ├── pricing.ts                      # harga (single source of truth)
     ├── soil.ts                         # karakteristik tanah unik per kota (HTML + link studi)
     ├── projects.ts                     # dokumentasi proyek per kota (galeri + caption lokasi/diameter/kedalaman)
-    ├── wilayah.ts                      # konten halaman wilayah (anak kota), mis. jakarta-barat
     ├── example.ts                      # generator contoh hitungan biaya per kota (pintar, angka beda tiap wilayah)
     ├── seo-data.ts                     # SERVICE_CITIES, GLOBAL_FAQS, getCityFaqs()
     ├── site.config.ts                  # brand, kontak, contentUpdated
@@ -85,6 +83,14 @@ Saat ini website menerapkan strategi **Staged Rollout** untuk menghindari penalt
 2. Kota yang belum siap **WAJIB** diset `"draft": true` di dalam `src/data/cities.json`. Ini akan mengecualikannya dari proses build Astro (via `SERVICE_CITIES` di `seo-data.ts`).
 3. Per November 2026, kota aktif (`draft: false`): **Jakarta, Bekasi, Bogor, Depok, Tangerang, Tangerang Selatan**. Jakarta Selatan masih `draft: true`. Status ini harus dicek ulang dari `src/data/cities.json`, bukan dari catatan ini.
 4. Jangan aktifkan kota lain sebelum kontennya dibereskan satu per satu secara bertahap.
+
+## KOTA ADMINISTRASI (anak kota)
+- Contoh: **Jakarta Barat** (`/area-layanan/bore-pile/jakarta-barat/`). Ini halaman **penuh**, dibuat dari template `[kota].astro` yang sama dengan Jakarta, bukan halaman ringkas.
+- Didaftarkan di `cities.json` seperti kota biasa, ditambah field `"parent": "jakarta"`. `SERVICE_CITIES` otomatis ikut membangun halaman, hub, dan tautan dari halaman induk.
+- Breadcrumb dibuat bertingkat: Beranda › Area Layanan › Bore Pile › Jakarta › Jakarta Barat.
+- Section wilayah **tidak boleh melingkar** (halaman Jakarta Barat tidak menampilkan kartu berjudul "Jakarta Barat"). Bila `groupedAreas` hanya satu grup yang namanya sama dengan nama kota, `ServiceArea.astro` menampilkan daftar kecamatan langsung.
+- Keunikan tetap dari data lokal: proyek nyata (`projects.ts`), karakteristik tanah (`soil.ts`), `accessNotes`, `localFaqs`, dan `caseStudy`. Section harga/metode/SOP boleh sama karena itu milik layanan, bukan wilayah.
+- Hanya buat halaman kota administrasi bila punya minimal 2 fakta yang tidak ada di halaman induk (proyek, tanah, akses, atau FAQ). Tanpa itu cukup tampil sebagai chip.
 
 ## Konvensi teknis
 - **React sudah DIHAPUS.** Kalkulator = `CalculatorUI.astro` (vanilla). Jangan menambah React/island.

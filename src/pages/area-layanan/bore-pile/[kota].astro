@@ -1,7 +1,6 @@
 ---
 import LocalSEOLayout from '../../../components/layout/LocalSEOLayout.astro';
 import ServiceArea from '../../../components/ui/ServiceArea.astro';
-import ServiceIntro from '../../../components/ui/ServiceIntro.astro';
 import CalculatorUI from '../../../components/interactive/CalculatorUI.astro';
 import PricingTable from '../../../components/ui/PricingTable.astro';
 import CostExample from '../../../components/ui/CostExample.astro';
@@ -41,6 +40,21 @@ const { cityData } = Astro.props;
 const cityFaqs = getCityFaqs(cityData, 'borepile');
 const otherCities = SERVICE_CITIES.filter(c => c.slug !== cityData.slug).slice(0, 6);
 const straussUrl = ['jakarta', 'bekasi'].includes(cityData.slug) ? `/area-layanan/strauss-pile/${cityData.slug}` : '/layanan/strauss-pile-manual';
+const straussLabel = ['jakarta', 'bekasi'].includes(cityData.slug) ? `strauss pile manual ${cityData.name}` : 'strauss pile manual';
+
+// Kota administrasi (mis. Jakarta Barat) punya halaman induk. Breadcrumb dibuat
+// bertingkat supaya hierarki Jakarta > Jakarta Barat terbaca jelas.
+const parentCity = cityData.parent ? SERVICE_CITIES.find((c: any) => c.slug === cityData.parent) : null;
+const pageUrl = `${siteConfig.url}/area-layanan/bore-pile/${cityData.slug}`;
+const breadcrumbs = parentCity
+  ? [
+      { name: 'Beranda', item: siteConfig.url },
+      { name: 'Area Layanan', item: `${siteConfig.url}/area-layanan` },
+      { name: 'Bore Pile', item: `${siteConfig.url}/area-layanan/bore-pile` },
+      { name: parentCity.name, item: `${siteConfig.url}/area-layanan/bore-pile/${parentCity.slug}` },
+      { name: cityData.name, item: pageUrl },
+    ]
+  : undefined;
 
 // Contoh perhitungan biaya bore pile (PINTAR per kota):
 // - Bila cities.json punya "caseStudy": { "isReal": true, "diameter":30, "depthM":12, "points":15 } â†’ tampil "Studi Kasus" (angka nyata).
@@ -78,14 +92,45 @@ const hasHeroImage = fs.existsSync(path.join(process.cwd(), 'public', expectedHe
   city={cityData.name}
   serviceName="Bore Pile"
   pathContext="bore-pile"
+  pageUrl={pageUrl}
+  customBreadcrumbs={breadcrumbs}
   heroImage={hasHeroImage ? expectedHeroImagePath : undefined}
   faqs={cityFaqs}
 >
 
   <!-- ================================================ -->
-  <!-- SECTION 1: Header / Intro                        -->
+  <!-- SECTION 1: Jawaban cepat + strip fakta           -->
   <!-- ================================================ -->
-  <ServiceIntro service="borepile" cityName={cityData.name} hargaMulai={139000} foundingYear={siteConfig.foundingYear} crossLink={{ url: straussUrl, text: `jasa strauss pile manual ${cityData.name}` }} />
+  <Fragment slot="after-date">
+    <p class="ls-quick-answer">
+      Jasa bore pile di <strong>{cityData.name}</strong> dengan mini crane dan gawangan,
+      diameter 30 sampai 80 cm, harga jasa bor mulai <strong>Rp 139.000 per meter</strong>.
+      Melayani rumah tinggal, ruko, gedung, dan kawasan industri. Untuk gang yang tidak
+      bisa dilewati truk, tersedia <a href={straussUrl}>{straussLabel}</a>.
+    </p>
+    <div class="ls-facts">
+      <div class="ls-fact">
+        <span class="ls-fact-label">Harga jasa bor</span>
+        <span class="ls-fact-value">Rp 139.000/m</span>
+      </div>
+      <div class="ls-fact">
+        <span class="ls-fact-label">Diameter</span>
+        <span class="ls-fact-value">30 sampai 80 cm</span>
+      </div>
+      <div class="ls-fact">
+        <span class="ls-fact-label">Kedalaman alat</span>
+        <span class="ls-fact-value">20 sampai 30 m</span>
+      </div>
+      <div class="ls-fact">
+        <span class="ls-fact-label">Metode</span>
+        <span class="ls-fact-value">Bor basah / kering</span>
+      </div>
+      <div class="ls-fact">
+        <span class="ls-fact-label">Alat</span>
+        <span class="ls-fact-value">Mini crane &amp; gawangan</span>
+      </div>
+    </div>
+  </Fragment>
 
     <!-- ================================================ -->
   <!-- SECTION 2: Tabel Harga Bore Pile                 -->
@@ -97,7 +142,7 @@ const hasHeroImage = fs.existsSync(path.join(process.cwd(), 'public', expectedHe
   <!-- ================================================ -->
   <section id="kalkulator" class="ls-section">
     <CalculatorUI 
-      title={`Harga Jasa Bore Pile ${cityData.name} 2026 | Aseven Pile`}
+      title={`Kalkulator Biaya Bore Pile ${cityData.name}`}
       description="Gunakan kalkulator ini untuk menghitung total RAB pondasi bore pile proyek Anda."
       defaults={{ method: 'borepile', location: calcLoc, depth: 12, points: 30 }} 
     />
@@ -121,7 +166,7 @@ const hasHeroImage = fs.existsSync(path.join(process.cwd(), 'public', expectedHe
   <!-- ================================================ -->
   <!-- SECTION 6: Keunggulan -->
   <ServiceFeatures
-    title={`Keunggulan Jasa Bore Pile Aseven Pile di ${cityData.name}`}
+    title={`Kenapa Memilih Bore Pile untuk Proyek di ${cityData.name}?`}
     features={[
       { 
         title: "Minim Getaran & Aman Lingkungan", 
@@ -171,6 +216,18 @@ const hasHeroImage = fs.existsSync(path.join(process.cwd(), 'public', expectedHe
       { src: "/imgs/wa-gallery-1.webp", alt: `Pengecoran Pipa Tremi ${cityData.name}`, fallback: `Pengecoran+Tremi` }
     ]}
     />
+  )}
+
+  <!-- ================================================ -->
+  <!-- SECTION 8b: Akses & Mobilisasi (bila ada data)   -->
+  <!-- ================================================ -->
+  {cityData.accessNotes && cityData.accessNotes.length > 0 && (
+    <section class="container ls-section" id="akses">
+      <h2 class="ls-mach-title">Akses &amp; Mobilisasi di {cityData.name}</h2>
+      <ul class="ls-sensible-list">
+        {cityData.accessNotes.map((note: string) => <li>{note}</li>)}
+      </ul>
+    </section>
   )}
 
   <!-- ================================================ -->

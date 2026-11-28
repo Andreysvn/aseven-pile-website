@@ -174,6 +174,68 @@
     "draft": false
   },
   {
+    "slug": "jakarta-barat",
+    "name": "Jakarta Barat",
+    "province": "DKI Jakarta",
+    "parent": "jakarta",
+    "description": "Jasa bore pile di Jakarta Barat untuk delapan kecamatan, dari Grogol Petamburan sampai Cengkareng. Alat mini crane dan gawangan, harga jasa bor mulai Rp 139.000 per meter, dengan dokumentasi proyek di Jelambar.",
+    "localFaqs": [
+      {
+        "question": "Apakah Aseven Pile melayani seluruh kecamatan di Jakarta Barat?",
+        "answer": "Ya. Kami melayani delapan kecamatan di Jakarta Barat: Grogol Petamburan, Kembangan, Kalideres, Cengkareng, Kebon Jeruk, Palmerah, Tambora, dan Taman Sari."
+      },
+      {
+        "question": "Bagaimana kondisi tanah di Cengkareng dan Kalideres?",
+        "answer": "Sebagian wilayah Jakarta Barat berupa endapan aluvial dan lempung. Penelitian di Cengkareng mencatat risiko penurunan tanah, dan sebagian lempung di Jakarta dan sekitarnya berpotensi ekspansif. Karena itu, hasil sondir di tiap lokasi tetap menjadi acuan desain pondasi. Kedalaman dan diameter tiang mengikuti hasil sondir di titik masing-masing, bukan diseragamkan untuk seluruh kecamatan."
+      },
+      {
+        "question": "Apakah sudah ada proyek bore pile di Jakarta Barat?",
+        "answer": "Ada. Proyek di Jelambar, Grogol Petamburan, dikerjakan dengan 24 titik, diameter 30 cm, dan kedalaman 13 meter. Lokasinya sempit, sehingga alat kerja disesuaikan dengan ruang yang tersedia."
+      },
+      {
+        "question": "Apakah biaya mobilisasi alat ke Jakarta Barat berbeda?",
+        "answer": "Jakarta Barat masuk zona Jabodetabek. Estimasi mobilisasi dan demobilisasi alat Rp 1,5 sampai 4 juta, tergantung volume titik dan kondisi akses. Biaya ini terpisah dari harga jasa bor per meter."
+      }
+    ],
+    "groupedAreas": [
+      {
+        "groupName": "Jakarta Barat",
+        "groupSlug": "jakarta-barat",
+        "areas": [
+          "Grogol Petamburan",
+          "Kembangan",
+          "Kalideres",
+          "Cengkareng",
+          "Kebon Jeruk",
+          "Palmerah",
+          "Tambora",
+          "Taman Sari"
+        ]
+      }
+    ],
+    "soilType": "Aluvial & Lempung Ekspansif",
+    "terrain": "Dataran Rendah, Muka Air Tanah Tinggi",
+    "averageDepth": "20 - 30 meter",
+    "soilDescription": "Jakarta Barat didominasi endapan aluvial dan lempung. Penelitian di Cengkareng mencatat risiko penurunan tanah, sementara sebagian lempung di Jakarta dan sekitarnya berpotensi ekspansif. Sifat tanah bisa berbeda antar kecamatan, sehingga hasil sondir di tiap lokasi tetap menjadi acuan desain pondasi.",
+    "accessNotes": [
+      "Alat bore pile diangkut memakai truk engkel, lalu dirakit di titik kerja. Lebar jalan masuk dan ruang manuver perlu dicek lebih dulu sebelum pekerjaan dimulai.",
+      "Kalau ruang tidak cukup untuk mesin, pekerjaan bisa dialihkan ke strauss pile manual. Metode ini tidak memakai rig dan getarannya kecil, sehingga lebih aman untuk gang sempit atau bangunan yang berdempetan.",
+      "Mobilisasi dan demobilisasi alat untuk Jakarta Barat masuk zona Jabodetabek, dengan estimasi Rp 1,5 sampai 4 juta. Besarannya tergantung volume titik dan kondisi akses, dan dihitung terpisah dari harga jasa bor per meter."
+    ],
+    "caseStudy": {
+      "items": [
+        {
+          "depthM": 13,
+          "points": 24,
+          "diameter": 30,
+          "price": 140000
+        }
+      ],
+      "isReal": true
+    },
+    "draft": false
+  },
+  {
     "slug": "bekasi",
     "name": "Bekasi",
     "province": "Jawa Barat",

@@ -38,14 +38,6 @@ export const PROJECTS: Record<string, Project[]> = {
       service: 'borepile'
     },
     {
-      img: '/imgs/bore-pile-mini-crane-aseven-pile-jelambar-september-2026.webp',
-      alt: 'Proyek Pondasi Bore Pile Mesin Gawangan untuk Lokasi Sempit di Jelambar, Jakarta Barat',
-      area: 'Jelambar, Jakarta Barat',
-      customSpec: 'Diameter 30 cm &bull; 24 titik &bull; Kedalaman 13 m',
-      method: 'Bor basah (wash boring)',
-      service: 'borepile'
-    },
-    {
       img: '/imgs/proses-strauss-pile-jakarta-aseven-pile.webp',
       alt: 'Proyek Strauss Pile Manual di Jakarta',
       area: 'Jakarta',
@@ -56,6 +48,16 @@ export const PROJECTS: Record<string, Project[]> = {
     
   ]
 ,
+  'jakarta-barat': [
+    {
+      img: '/imgs/bore-pile-mini-crane-aseven-pile-jelambar-september-2026.webp',
+      alt: 'Proyek Pondasi Bore Pile Mesin Gawangan untuk Lokasi Sempit di Jelambar, Jakarta Barat',
+      area: 'Jelambar, Jakarta Barat',
+      customSpec: 'Diameter 30 cm &bull; 24 titik &bull; Kedalaman 13 m',
+      method: 'Bor basah (wash boring)',
+      service: 'borepile'
+    }
+  ],
   bekasi: [
     {
       img: '/imgs/bore-pile-mesin-mini-crane-bekasi-aseven-pile.webp',
