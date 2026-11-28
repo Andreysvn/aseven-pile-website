@@ -1055,9 +1055,8 @@ body, html { max-width: 100vw; overflow-x: hidden; }
             <p>Telemetri realtime — event, GCLID, IP, device</p>
           </div>
         </div>
-        <div class="section-actions">
-          <button class="btn btn-ghost" onclick="copyFraudIPs()">Salin IP Fraud</button>
         <div class="section-actions" style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-ghost" onclick="copyFraudIPs()">Salin IP Fraud</button>
           <button class="btn btn-ghost btn-sm" id="traffic-bulk-del-btn" style="display:none;color:var(--rose);border-color:rgba(190,18,60,.35);font-weight:700" onclick="deleteSelectedTraffic()">🗑️ Hapus Terpilih (<span id="traffic-sel-count">0</span>)</button>
           <button class="btn btn-primary" onclick="exportTrafficCSV()">
             <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -4192,15 +4191,20 @@ function renderScrollTable(sessionList) {
       : '';
 
     const isChecked = State.selectedScrollSessionIds.has(t.sessionId);
+    const lastEvId = (t.events && t.events.length) ? (t.events[t.events.length - 1].eventId || '') : '';
+    const devParts = String(t.device || '').split('·').map(x => x.trim()).filter(x => x && !/^Scroll\s*\d+%$/i.test(x) && !/^Loc:/i.test(x));
+    const osClean = (devParts[0] || '').replace(/\s*\(\d+x\d+\)/, '').trim();
+    const browserClean = (devParts.find(p => /^(Chrome|Safari|Firefox|Edge|Samsung)$/i.test(p)) || '').trim();
+    const compactDeviceLine = [t.loc || '-', osClean, browserClean].filter(Boolean).join(' · ');
 
     return `
-      <tr>
-        <td style="text-align:center">
+      <tr style="${lastEvId ? 'cursor:pointer;' : ''}" ${lastEvId ? `onclick="openTrafficDetail('${esc(lastEvId)}')"` : ''}>
+        <td style="text-align:center" onclick="event.stopPropagation()">
           <input type="checkbox" class="scroll-row-cb" ${isChecked ? 'checked' : ''} onchange="toggleScrollSelect('${esc(t.sessionId)}', this.checked)">
         </td>
         <td>
           <span class="badge mono neutral" style="font-size:11px;font-weight:700;padding:2px 6px">${esc(t.ip)}</span>
-          <div style="font-size:9.5px;color:var(--fg-3);margin-top:2px;line-height:1.2">${esc(t.loc || '-')} · ${esc(String(t.device || '').split('·')[0].trim())}</div>
+          <div style="font-size:9.5px;color:var(--fg-3);margin-top:2px;line-height:1.2">${esc(compactDeviceLine)}</div>
         </td>
         <td>
           <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
@@ -4224,7 +4228,7 @@ function renderScrollTable(sessionList) {
           <div class="cell-mono" style="font-size:10px;color:var(--fg-2)">${t.daysAgo===0?'Hari ini':t.daysAgo+'d lalu'} · ${esc(t.time)}</div>
           <div style="margin-top:3px;display:flex;align-items:center;justify-content:flex-end;gap:4px">
             ${outcomeBadge}
-            ${(t.events && t.events.length) ? `<button type="button" class="btn btn-ghost btn-xs" title="Hapus semua log sesi ini" aria-label="Hapus sesi" style="font-size:10px;padding:1px 5px;color:var(--rose)" onclick='deleteTrafficRows(${JSON.stringify(t.events.map(e => e.eventId).filter(Boolean))})'>🗑️</button>` : ''}
+            ${(t.events && t.events.length) ? `<button type="button" class="btn btn-ghost btn-xs" title="Hapus semua log sesi ini" aria-label="Hapus sesi" style="font-size:10px;padding:1px 5px;color:var(--rose)" onclick='event.stopPropagation();deleteTrafficRows(${JSON.stringify(t.events.map(e => e.eventId).filter(Boolean))})'>🗑️</button>` : ''}
           </div>
         </td>
       </tr>
